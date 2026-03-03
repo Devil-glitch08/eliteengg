@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice (Paddy) Intelligence - Smart Shetkari</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Additional Styles -->
+    <style>
+        .detail-hero {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 40px;
+        }
+
+        .detail-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .detail-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 25, 10, 0.9) 0%, rgba(20, 45, 20, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .detail-title {
+            color: white;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 10px;
+        }
+
+        .detail-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 20px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .data-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .data-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .data-icon {
+            width: 48px;
+            height: 48px;
+            background: #E8F5E9;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .data-card-title {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .data-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .data-list li {
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .data-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .data-list i {
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .yield-banner {
+            background: linear-gradient(135deg, var(--bg-dark), var(--primary-dark));
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .yield-banner h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .yield-number {
+            font-size: 4rem;
+            font-family: var(--font-heading);
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--primary-light);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <header class="header bg-white" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo">
+                <i class="ri-plant-fill text-primary"></i> Smart Shetkari
+            </a>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link active dropdown-toggle">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item active"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#market" class="nav-link">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#local-dashboard" class="nav-link">Weather</a>
+                    </li>
+                </ul>
+
+                <div class="nav-close" id="nav-close">
+                    <i class="ri-close-line"></i>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <div class="nav-toggle" id="nav-toggle">
+                    <i class="ri-menu-3-line"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Crop Hero -->
+    <section class="detail-hero">
+        <img src="C:\Users\Mahesh\.gemini\antigravity\brain\af0a8c0a-9e52-4b49-ba53-ef00d0f634ad\crop_kharif_rice_1772294875655.png"
+            alt="Rice Fields" class="detail-hero-bg">
+        <div class="detail-overlay"></div>
+        <div class="container">
+            <a href="crops.html" class="back-link"><i class="ri-arrow-left-line"></i> Back to Directory</a>
+            <div>
+                <span class="detail-tag">Kharif Crop</span>
+                <h1 class="detail-title">Rice (Paddy)</h1>
+                <p style="color: rgba(255,255,255,0.8); max-width: 600px; font-size: 1.125rem;">The most important food
+                    crop of India, requiring intensive care, profound water management, and high organic soils to unlock
+                    maximum yield.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Intelligence -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="data-grid">
+
+                <!-- Environment Card -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-globe-line"></i></div>
+                        <h3 class="data-card-title">Optimal Environment</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i> <strong>Season:</strong> Monsoon (June - October)</li>
+                        <li><i class="ri-check-line"></i> <strong>Temperature:</strong> 21Â°C to 37Â°C. Sustained heat is
+                            required during growth.</li>
+                        <li><i class="ri-check-line"></i> <strong>Rainfall/Water:</strong> 100cm - 150cm. Requires
+                            flooded fields (standing water) during early stages.</li>
+                    </ul>
+                </div>
+
+                <!-- Soil Card -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-landscape-line"></i></div>
+                        <h3 class="data-card-title">Soil Requirements</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i> <strong>Ideal Soil:</strong> Heavy clayey loam or clayey soils
+                            capable of retaining standing water.</li>
+                        <li><i class="ri-check-line"></i> <strong>pH Level:</strong> 5.5 to 6.5 (slightly acidic).</li>
+                        <li><i class="ri-check-line"></i> <strong>Preparation:</strong> Puddling is essential to reduce
+                            water percolation and destroy weeds.</li>
+                    </ul>
+                </div>
+
+                <!-- Fertilizers Card -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-test-tube-line"></i></div>
+                        <h3 class="data-card-title">Fertilization Strategy</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i> <strong>NPK Ratio:</strong> Typically 100:50:50 kg/ha
+                            depending on regional soil tests.</li>
+                        <li><i class="ri-check-line"></i> <strong>Organic Match:</strong> FYM (Farm Yard Manure) @ 10-15
+                            tonnes/ha during land preparation.</li>
+                        <li><i class="ri-check-line"></i> <strong>Pro Tip:</strong> Apply Nitrogen in 3 split doses
+                            (basal, tillering, and panicle initiation stages).</li>
+                    </ul>
+                </div>
+
+                <!-- Pest Control Card -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-bug-line text-blue"></i></div>
+                        <h3 class="data-card-title">Pest & Disease Control</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-close-circle-line text-red"></i> <strong>Stem Borer:</strong> Apply Cartap
+                            Hydrochloride 4G @ 18-20 kg/ha.</li>
+                        <li><i class="ri-close-circle-line text-red"></i> <strong>Brown Plant Hopper:</strong> Drain
+                            water for 2-3 days and spray Imidacloprid.</li>
+                        <li><i class="ri-close-circle-line text-red"></i> <strong>Blast Disease:</strong> Seed treatment
+                            with Tricyclazole 75 WP.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Expected Yield -->
+            <div class="yield-banner">
+                <span class="yield-number">4.5 - 6.5</span>
+                <h2>Tonnes per Hectare</h2>
+                <p style="color: rgba(255,255,255,0.8); font-size: 1.125rem;">Standard expected yield for modern HYV
+                    (High Yielding Variety) seeds under optimal irrigated conditions.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Shetkari. Empowering Farmers with AI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+

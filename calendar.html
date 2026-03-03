@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Calendar – Yearly Farming Planner | Smart Shetkari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --cal-primary: #2e7d32;
+            --cal-secondary: #4caf50;
+            --cal-accent: #fb8c00;
+            --cal-bg: #f1f8e9;
+            --cal-card: #ffffff;
+            --cal-text: #333333;
+            --cal-muted: #666666;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--cal-bg);
+            color: var(--cal-text);
+        }
+
+        .cal-hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(27, 94, 32, 0.9)), url('assets/farm-hero.png') center/cover;
+            padding: 100px 0 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .cal-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .cal-hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .container-cal {
+            max-width: 1200px;
+            margin: -60px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .container-cal {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+            }
+        }
+
+        /* CALENDAR GRID */
+        .cal-main-box {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .month-card {
+            background: #fcfdfe;
+            border: 2px solid #edeff1;
+            border-radius: 16px;
+            padding: 22px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--cal-primary);
+            transform: scaleX(0);
+            transition: 0.3s;
+        }
+
+        .month-card:hover {
+            border-color: var(--cal-primary);
+            background: #f1f8e9;
+            transform: translateY(-5px);
+        }
+
+        .month-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .month-card.active {
+            background: var(--cal-primary);
+            color: white;
+            border-color: var(--cal-primary);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .month-card.active::after {
+            background: white;
+        }
+
+        .month-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .month-season {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* CROP SUGGESTIONS */
+        .suggestions-box {
+            margin-top: 50px;
+            display: none;
+            animation: slideUpFade 0.6s ease forwards;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .suggestion-card {
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .suggestion-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: var(--cal-primary);
+        }
+
+        .sug-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .sug-crop-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sug-crop-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--cal-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--cal-primary);
+        }
+
+        .sug-crop {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        .sug-tag {
+            background: #fff3e0;
+            color: #e65100;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .sug-info {
+            font-size: 0.95rem;
+            color: var(--cal-muted);
+            line-height: 1.6;
+        }
+
+        .btn-add-plan {
+            background: linear-gradient(135deg, var(--cal-primary), #1b5e20);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: auto;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add-plan:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+        }
+
+        /* SIDEBAR / DASHBOARD */
+        .side-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .side-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1a1a1a;
+        }
+
+        .reminder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .reminder-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border-left: 5px solid var(--cal-primary);
+            transition: 0.3s;
+        }
+
+        .reminder-item:hover {
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transform: translateX(5px);
+        }
+
+        .rem-icon {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cal-primary);
+            font-size: 1.3rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .rem-info {
+            flex: 1;
+        }
+
+        .rem-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .rem-meta {
+            font-size: 0.8rem;
+            color: var(--cal-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-done {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #eee;
+            background: white;
+            color: #ccc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .btn-done:hover,
+        .btn-done.completed {
+            background: var(--cal-primary);
+            border-color: var(--cal-primary);
+            color: white;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #444;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #f1f1f1;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: #fcfcfc;
+        }
+
+        .form-input:focus {
+            border-color: var(--cal-primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+        }
+
+        .modal-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-cancel {
+            background: #f5f7f9;
+            color: #64748b;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 2000;
+            animation: toastIn 0.3s ease;
+        }
+
+        @keyframes toastIn {
+            from {
+                bottom: 10px;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Standard Navigation -->
+    <header class="header" id="header"
+        style="background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 900; box-shadow: 0 2px 20px rgba(0,0,0,0.05);">
+        <nav class="nav container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
+            <a href="index.html" class="nav-logo"
+                style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <svg width="35" height="35" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#2E7D32" />
+                    <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="4"
+                        stroke-linejoin="round" />
+                    <path d="M 50 60 L 35 45" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+                </svg>
+                <span style="font-size: 1.4rem; font-weight: 800; color: #1B5E20; letter-spacing: -0.5px;">Smart
+                    Shetkari</span>
+            </a>
+            <div style="display: flex; gap: 30px;">
+                <a href="index.html"
+                    style="text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem;">Home</a>
+                <a href="crops.html"
+                    style="text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem;">Crops</a>
+                <a href="diary.html"
+                    style="text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem;">Diary</a>
+                <a href="marketplace.html"
+                    style="text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem;">Marketplace</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="cal-hero">
+        <div class="container">
+            <span
+                style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; opacity: 0.8; display: block; margin-bottom: 10px;">Agricultural
+                Intelligence</span>
+            <h1>Smart Crop Calendar</h1>
+            <p>Your comprehensive month-wise farming guide. Plan sowing, track irrigation, and never miss a fertilizer
+                application again.</p>
+        </div>
+    </section>
+
+    <div class="container-cal">
+        <!-- Main Calendar -->
+        <main class="cal-main-box">
+            <div class="side-title">
+                <i class="ri-calendar-event-fill" style="color: var(--cal-accent);"></i> 12-Month Sowing Guide
+            </div>
+            <p style="color: #888; font-size: 0.9rem; margin-top: -10px;">Select a month to see suitable crops for your
+                region based on seasonal patterns.</p>
+
+            <div class="month-grid" id="month-grid">
+                <!-- JS Auto Fill -->
+            </div>
+
+            <div class="suggestions-box" id="suggestions-box">
+                <div class="side-title">
+                    <i class="ri-sparkling-fill" style="color: var(--cal-primary);"></i> Best Crops for <span
+                        id="selected-month-name" style="color: var(--cal-primary);">Month</span>
+                </div>
+                <div class="crop-grid" id="crop-suggestions">
+                    <!-- JS Auto Fill -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar / My Plans -->
+        <aside class="cal-sidebar">
+            <div class="side-card">
+                <div class="side-title"><i class="ri-layout-grid-fill" style="color: var(--cal-primary);"></i> My Farm
+                    Planner</div>
+                <div id="my-plans-list" class="reminder-list">
+                    <div class="empty-dash">
+                        <i class="ri-leaf-line" style="font-size: 2.5rem; color: #eee; margin-bottom: 15px;"></i>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">No active crop cycles. Select a month and add a
+                            crop to track your farm activities!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-card" style="background: linear-gradient(to bottom, #fff, #f8fafc);">
+                <div class="side-title"><i class="ri-notification-fill" style="color: var(--cal-accent);"></i> Activity
+                    Reminders</div>
+                <div id="upcoming-tasks" class="reminder-list">
+                    <div class="empty-dash">
+                        <p style="font-size: 0.85rem;">All tasks completed!</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Add to Plan Modal -->
+    <div class="modal" id="planModal">
+        <div class="modal-content">
+            <div class="modal-title">🌾 Start Crop Cycle</div>
+            <form id="plan-form">
+                <input type="hidden" id="modal-crop-name">
+                <div class="form-grid">
+                    <div class="form-group form-full">
+                        <label class="form-label">Selected Crop</label>
+                        <div id="display-crop-name"
+                            style="padding: 12px; background: #f8fafc; border-radius: 12px; font-weight: 800; color: var(--cal-primary); font-size: 1.2rem;">
+                            Crop Name</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Sowing Date</label>
+                        <input type="date" id="modal-sow-date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Farm Size (Acres)</label>
+                        <input type="number" id="modal-acres" class="form-input" placeholder="e.g. 2.5" step="0.1"
+                            required>
+                    </div>
+                    <div class="form-group form-full">
+                        <label class="form-label">Reminders Option</label>
+                        <div style="display: flex; gap: 15px;">
+                            <label
+                                style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                                <input type="checkbox" checked
+                                    style="width:18px; height:18px; accent-color: var(--cal-primary);"> Irrigation
+                                Alerts
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                                <input type="checkbox" checked
+                                    style="width:18px; height:18px; accent-color: var(--cal-primary);"> Fertilizer
+                                Alerts
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-btns">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Back</button>
+                    <button type="submit" class="btn-add-plan" style="margin:0"><i class="ri-check-line"></i> Confirm
+                        Plan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // CROP DATABASE
+        const CROP_DB = {
+            'January': [
+                { name: 'Groundnut', season: 'Zaid', duration: 110, water: 8, fert: { basal: 0, top: 30 }, icon: '🥜', desc: 'Summer groundnut requires sandy-loam soil and frequent irrigation.' },
+                { name: 'Tomato', season: 'Zaid', duration: 100, water: 5, fert: { stage1: 15, stage2: 45 }, icon: '🍅', desc: 'High yielding varieties for summer market.' },
+                { name: 'Cucumber', season: 'Zaid', duration: 60, water: 4, fert: { stage1: 15, stage2: 30 }, icon: '🥒', desc: 'Quick 60-day crop for immediate cash flow.' }
+            ],
+            'February': [
+                { name: 'Watermelon', season: 'Zaid', duration: 85, water: 5, fert: { stage1: 20, stage2: 40 }, icon: '🍉', desc: 'Sow now for peak summer harvest in May.' },
+                { name: 'Muskmelon', season: 'Zaid', duration: 90, water: 5, fert: { stage1: 20, stage2: 45 }, icon: '🍈', desc: 'Ideal for light soils with high organic matter.' },
+                { name: 'Okra (Bhindi)', season: 'Zaid', duration: 80, water: 4, fert: { stage1: 15, stage2: 40 }, icon: '🥬', desc: 'Summer okra has high demand and stable prices.' }
+            ],
+            'June': [
+                { name: 'Cotton', season: 'Kharif', duration: 180, water: 15, fert: { basal: 0, s1: 30, s2: 60, s3: 90 }, icon: '☁️', desc: 'Sow with the arrival of monsoon. Use Bt hybrid.' },
+                { name: 'Soybean', season: 'Kharif', duration: 105, water: 12, fert: { s1: 20, s2: 45 }, icon: '🫘', desc: 'Critical stages: Flowering and pod development.' },
+                { name: 'Pigeon Pea (Tur)', season: 'Kharif', duration: 160, water: 20, fert: { s1: 25 }, icon: '🫑', desc: 'Intercropping with soybean recommended.' }
+            ],
+            'October': [
+                { name: 'Wheat', season: 'Rabi', duration: 125, water: 18, fert: { s1: 21, s2: 45, s3: 65 }, icon: '🌾', desc: 'Sow when temp drops. 4-5 irrigations required.' },
+                { name: 'Chickpea (Chana)', season: 'Rabi', duration: 110, water: 25, fert: { s1: 20 }, icon: '🥘', desc: 'Excellent for residual moisture in heavy black soil.' },
+                { name: 'Mustard', season: 'Rabi', duration: 105, water: 20, fert: { s1: 30 }, icon: '🌼', desc: 'Low water requirement, high oil content.' }
+            ]
+        };
+
+        const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const SEASONS = {
+            'January': 'Rabi/Zaid', 'February': 'Zaid', 'March': 'Zaid', 'April': 'Zaid', 'May': 'Zaid',
+            'June': 'Kharif', 'July': 'Kharif', 'August': 'Kharif', 'September': 'Kharif',
+            'October': 'Rabi', 'November': 'Rabi', 'December': 'Rabi'
+        };
+
+        let myPlans = JSON.parse(localStorage.getItem('smart_farm_plans') || '[]');
+
+        function initCalendar() {
+            const grid = document.getElementById('month-grid');
+            grid.innerHTML = MONTHS.map(m => `
+                <div class="month-card" onclick="selectMonth('${m}')" id="month-${m}">
+                    <div class="month-name">${m}</div>
+                    <div class="month-season">${SEASONS[m]}</div>
+                </div>
+            `).join('');
+
+            const currentMonthName = MONTHS[new Date().getMonth()];
+            selectMonth(currentMonthName);
+            renderDashboard();
+        }
+
+        function selectMonth(month) {
+            document.querySelectorAll('.month-card').forEach(c => c.classList.remove('active'));
+            document.getElementById(`month-${month}`).classList.add('active');
+
+            document.getElementById('selected-month-name').textContent = month;
+            document.getElementById('suggestions-box').style.display = 'block';
+
+            const crops = CROP_DB[month] || [
+                { name: 'General Veggies', season: SEASONS[month], duration: 90, water: 7, fert: { s1: 20 }, icon: '🥦', desc: 'Suitable seasonal vegetables for your farm.' }
+            ];
+
+            const cropGrid = document.getElementById('crop-suggestions');
+            cropGrid.innerHTML = crops.map(c => `
+                <div class="suggestion-card">
+                    <div class="sug-header">
+                        <div class="sug-crop-wrap">
+                            <div class="sug-crop-icon">${c.icon}</div>
+                            <span class="sug-crop">${c.name}</span>
+                        </div>
+                        <span class="sug-tag">${c.season}</span>
+                    </div>
+                    <div class="sug-info">${c.desc}</div>
+                    <div class="sug-info" style="background:#f8fafc; padding:10px; border-radius:10px; font-size:0.85rem">
+                        <i class="ri-history-line"></i> Cycle: <strong>${c.duration} Days</strong><br>
+                        <i class="ri-drop-line"></i> Water: <strong>Every ${c.water} Days</strong>
+                    </div>
+                    <button class="btn-add-plan" onclick="openPlanModal('${c.name}', '${month}')"><i class="ri-add-line"></i> Add to My Plan</button>
+                </div>
+            `).join('');
+        }
+
+        function renderDashboard() {
+            const list = document.getElementById('my-plans-list');
+            const tasksList = document.getElementById('upcoming-tasks');
+
+            if (myPlans.length === 0) {
+                list.innerHTML = `<div class="empty-dash"><i class="ri-leaf-line" style="font-size:2.5rem; color:#eee; margin-bottom:15px;"></i><p style="font-size:0.9rem; color:#94a3b8;">No active crop cycles.</p></div>`;
+                tasksList.innerHTML = `<div class="empty-dash"><p style="font-size:0.85rem;">All clear!</p></div>`;
+                return;
+            }
+
+            list.innerHTML = myPlans.map((p, idx) => {
+                const sowDate = new Date(p.sowDate);
+                const harvestDate = new Date(sowDate);
+                harvestDate.setDate(harvestDate.getDate() + p.duration);
+                const today = new Date();
+                const diffTime = harvestDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const progress = Math.min(100, Math.max(0, ((today - sowDate) / (harvestDate - sowDate)) * 100));
+
+                return `
+                    <div class="reminder-item" style="flex-direction:column; align-items:flex-start; gap:10px;">
+                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="rem-icon">${getCropIcon(p.crop)}</div>
+                                <div class="rem-info">
+                                    <div class="rem-title">${p.crop}</div>
+                                    <div class="rem-meta"><i class="ri-map-pin-line"></i> ${p.acres} Acres</div>
+                                </div>
+                            </div>
+                            <button class="btn-done" onclick="deletePlan(${p.id})" title="Remove"><i class="ri-delete-bin-line"></i></button>
+                        </div>
+                        <div style="width:100%; height:6px; background:#eee; border-radius:10px; overflow:hidden;">
+                            <div style="width:${progress}%; height:100%; background:var(--cal-primary);"></div>
+                        </div>
+                        <div style="display:flex; width:100%; justify-content:space-between; font-size:0.75rem; color:#666;">
+                            <span>Progress: ${Math.round(progress)}%</span>
+                            <span>Harvest in ${diffDays} days</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Generate Reminders
+            let tasks = [];
+            myPlans.forEach(p => {
+                const sowDate = new Date(p.sowDate);
+                const today = new Date();
+
+                // Irrigation (Simplified: Next irrigation in 2 days from today for demo)
+                tasks.push({ icon: 'ri-drop-line', title: `Water ${p.crop}`, meta: `Next irrigation due soon`, color: '#2563eb' });
+
+                // Fertilizer stages
+                Object.keys(p.fert).forEach(k => {
+                    const fDate = new Date(sowDate);
+                    fDate.setDate(fDate.getDate() + p.fert[k]);
+                    if (fDate >= today) {
+                        tasks.push({ icon: 'ri-flask-line', title: `${p.crop} Nutrition`, meta: `Apply at Stage ${k}: ${fDate.toLocaleDateString()}`, color: '#d97706' });
+                    }
+                });
+            });
+
+            tasksList.innerHTML = tasks.slice(0, 5).map(t => `
+                <div class="reminder-item" style="border-left-color: ${t.color}">
+                    <div class="rem-icon" style="color:${t.color}"><i class="${t.icon}"></i></div>
+                    <div class="rem-info">
+                        <div class="rem-title">${t.title}</div>
+                        <div class="rem-meta">${t.meta}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCropIcon(name) {
+            for (let m in CROP_DB) {
+                let found = CROP_DB[m].find(c => c.name === name);
+                if (found) return found.icon;
+            }
+            return '🌱';
+        }
+
+        function deletePlan(id) {
+            if (confirm('Delete this crop cycle?')) {
+                myPlans = myPlans.filter(p => p.id !== id);
+                localStorage.setItem('smart_farm_plans', JSON.stringify(myPlans));
+                renderDashboard();
+                showToast('🗑️ Cycle removed');
+            }
+        }
+
+        function openPlanModal(cropName, month) {
+            document.getElementById('modal-crop-name').value = cropName;
+            document.getElementById('display-crop-name').textContent = cropName;
+            document.getElementById('planModal').classList.add('active');
+            document.getElementById('modal-sow-date').valueAsDate = new Date();
+            // Store selected month temporarily
+            document.getElementById('planModal').dataset.month = month;
+        }
+
+        function closeModal() {
+            document.getElementById('planModal').classList.remove('active');
+        }
+
+        document.getElementById('plan-form').onsubmit = function (e) {
+            e.preventDefault();
+            const cropName = document.getElementById('modal-crop-name').value;
+            const month = document.getElementById('planModal').dataset.month;
+            const cropData = (CROP_DB[month] || []).find(c => c.name === cropName) || { duration: 90, water: 7, fert: { s1: 20 } };
+
+            const newPlan = {
+                id: Date.now(),
+                crop: cropName,
+                sowDate: document.getElementById('modal-sow-date').value,
+                acres: document.getElementById('modal-acres').value,
+                duration: cropData.duration,
+                water: cropData.water,
+                fert: cropData.fert,
+                harvested: false
+            };
+
+            myPlans.unshift(newPlan);
+            localStorage.setItem('smart_farm_plans', JSON.stringify(myPlans));
+            renderDashboard();
+            closeModal();
+            showToast('🌱 Cycle started! Check your dashboard.');
+        };
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
+
+        initCalendar();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1218 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Directory - Smart Shetkari</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Additional Styles for Crop Directory -->
+    <style>
+        /* ===== CROP IMAGE STYLES ===== */
+        .crop-thumb {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px 14px 0 0;
+            height: 200px;
+            background: #e8f5e9;
+        }
+
+        .crop-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+            cursor: zoom-in;
+        }
+
+        .crop-card:hover .crop-thumb-img {
+            transform: scale(1.08);
+        }
+
+        .thumb-label-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .65));
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+            padding: 20px 14px 10px;
+            letter-spacing: .3px;
+            pointer-events: none;
+        }
+
+        .thumb-zoom-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, .92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2e7d32;
+            font-size: 1rem;
+            opacity: 0;
+            transition: .3s;
+            cursor: zoom-in;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+        }
+
+        .crop-card:hover .thumb-zoom-icon {
+            opacity: 1;
+        }
+
+        .crop-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .09);
+            transition: .35s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .crop-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lb-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .88);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(6px);
+        }
+
+        .lb-overlay.open {
+            display: flex;
+        }
+
+        .lb-box {
+            position: relative;
+            max-width: 860px;
+            width: 100%;
+            animation: lbIn .3s ease;
+        }
+
+        @keyframes lbIn {
+            from {
+                opacity: 0;
+                transform: scale(.9)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .lb-img {
+            width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+            display: block;
+        }
+
+        .lb-caption {
+            color: #fff;
+            text-align: center;
+            margin-top: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .lb-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 42px;
+            height: 42px;
+            background: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #222;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+            transition: .3s;
+            z-index: 1;
+        }
+
+        .lb-close:hover {
+            background: #ffebee;
+            color: #e74c3c;
+            transform: scale(1.1);
+        }
+
+        .lb-hint {
+            color: rgba(255, 255, 255, .45);
+            text-align: center;
+            font-size: .78rem;
+            margin-top: 8px;
+        }
+
+        .crop-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(rgba(10, 40, 10, .52), rgba(20, 80, 20, .45)), url('assets/farm-hero.png') center/cover no-repeat;
+            text-align: center;
+            position: relative;
+        }
+
+        .crop-hero-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .season-section {
+            padding: 80px 0;
+        }
+
+        .season-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .season-title {
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+
+        .season-tag {
+            background: var(--bg-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .crop-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+
+        .crop-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Gradient Crop Images */
+        .crop-thumb {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crop-thumb::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            filter: brightness(0.85);
+            z-index: 0;
+        }
+
+        .crop-thumb .thumb-icon,
+        .crop-thumb .thumb-label {
+            position: relative;
+            z-index: 1;
+        }
+
+        .crop-thumb .thumb-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .crop-thumb .thumb-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* Kharif palettes with real crop images */
+        .ct-rice {
+            background: transparent;
+        }
+
+        .ct-soybean {
+            background: transparent;
+        }
+
+        .ct-cotton {
+            background: transparent;
+        }
+
+        .ct-maize {
+            background: transparent;
+        }
+
+        .ct-groundnut {
+            background: transparent;
+        }
+
+        .ct-jowar {
+            background: transparent;
+        }
+
+        .ct-bajra {
+            background: transparent;
+        }
+
+        .ct-sugarcane {
+            background: transparent;
+        }
+
+        /* Rabi with real images */
+        .ct-wheat {
+            background: transparent;
+        }
+
+        .ct-mustard {
+            background: transparent;
+        }
+
+        .ct-gram {
+            background: transparent;
+        }
+
+        .ct-peas {
+            background: transparent;
+        }
+
+        .ct-sunflower {
+            background: transparent;
+        }
+
+        .ct-barley {
+            background: transparent;
+        }
+
+        .ct-toor {
+            background: transparent;
+        }
+
+        /* Zaid with real images */
+        .ct-watermelon {
+            background: transparent;
+        }
+
+        .ct-cucumber {
+            background: transparent;
+        }
+
+        .ct-melon {
+            background: transparent;
+        }
+
+        .ct-pumpkin {
+            background: transparent;
+        }
+
+        .ct-bittergourd {
+            background: transparent;
+        }
+
+        .ct-ladyfinger {
+            background: transparent;
+        }
+
+        .ct-tomato {
+            background: transparent;
+        }
+
+        .crop-info {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .crop-name {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .crop-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .meta-item i {
+            color: var(--primary);
+        }
+
+        .crop-action {
+            margin-top: auto;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .crop-card:hover .crop-action {
+            gap: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header bg-white" id="header" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-bottom: none;">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"
+                style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <!-- Modern SVG Logo -->
+                <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4CAF50" />
+                            <stop offset="100%" stop-color="#2E7D32" />
+                        </linearGradient>
+                        <linearGradient id="sunGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FF9800" />
+                            <stop offset="100%" stop-color="#FFC107" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="url(#sunGrad)" stroke-width="4"
+                        stroke-dasharray="140 100" stroke-linecap="round" transform="rotate(-45 50 50)" />
+                    <circle cx="80" cy="25" r="5" fill="#FFC107" />
+                    <path d="M 68 37 L 80 25" stroke="#FFC107" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 50 20 C 85 20 85 55 85 55 C 85 55 85 85 50 85 C 15 85 15 50 15 50 C 15 50 15 20 50 20 Z"
+                        fill="url(#leafGrad)" opacity="0.9" />
+                    <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="3"
+                        stroke-linejoin="round" />
+                    <circle cx="65" cy="25" r="3" fill="#FFFFFF" />
+                    <path d="M 50 60 L 35 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="35" cy="45" r="3" fill="#FFFFFF" />
+                </svg>
+                <span
+                    style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #2E7D32, #1B5E20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Smart
+                    Shetkari</span>
+            </a>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link active dropdown-toggle">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item active"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit
+                                    Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                            <li><a href="calendar.html" class="dropdown-item"><i class="ri-calendar-event-line"></i>
+                                    Smart Crop
+                                    Calendar</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                            <li><a href="diary.html" class="dropdown-item"><i class="ri-book-3-line"></i> Farmer Smart
+                                    Diary</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close">
+                    <i class="ri-close-line"></i>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select">
+                    <option value="en">EN</option>
+                    <option value="mr">मराठी</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ri-sun-fill"></i>
+                </button>
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Crop Directory Hero -->
+    <section class="crop-hero"
+        style="padding: 120px 0 0; background: linear-gradient(135deg, #004D20 0%, #1B5E20 35%, #2E7D32 65%, #388E3C 100%); text-align: center; overflow: hidden; position: relative;">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div
+                style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 50px; font-size: 0.875rem; font-weight: 600; margin-bottom: 24px;">
+                🌱 India's Smart Crop Intelligence
+            </div>
+            <h1 class="crop-hero-title"
+                style="font-size: clamp(2.5rem, 5vw, 4rem); color: white; margin-bottom: 20px; text-shadow: 0 2px 20px rgba(0,0,0,0.2);">
+                🌾 Discover the Best Crops to Grow</h1>
+            <p
+                style="max-width: 650px; margin: 0 auto; font-size: 1.2rem; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 30px;">
+                Explore comprehensive intelligence on seasonal crops — precise soil types, water requirements,
+                AI-powered recommendations, and expert fertilization strategies for Maharashtra's farmers.</p>
+
+            <!-- Season Chips -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px;">
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">🌧️
+                    8 Kharif Crops</span>
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">❄️
+                    7 Rabi Crops</span>
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">☀️
+                    7 Zaid Crops</span>
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">📊
+                    Soil & Water Data</span>
+            </div>
+
+            <!-- Stats -->
+            <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; padding: 10px 0 20px;">
+                <div style="color: white; text-align: center;">
+                    <h3 style="font-size: 2rem; font-weight: 700;">22</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Crops Covered</p>
+                </div>
+                <div style="color: white; text-align: center;">
+                    <h3 style="font-size: 2rem; font-weight: 700;">3</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Growing Seasons</p>
+                </div>
+                <div style="color: white; text-align: center;">
+                    <h3 style="font-size: 2rem; font-weight: 700;">AI</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Crop Selection Tool</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div style="margin-top: 10px; max-width: 560px; margin-left: auto; margin-right: auto; position: relative;">
+                <input type="text" id="crop-search" placeholder="🔍 Search crops (e.g. Rice, Tomato, Wheat)..."
+                    style="width: 100%; padding: 18px 20px 18px 20px; border-radius: 50px; border: none; font-family: inherit; font-size: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); outline: none; background: white; color: #333;">
+            </div>
+        </div>
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+            style="width: 100%; display: block; margin-top: 50px;">
+            <path fill="#f0f4f8" d="M0,50 C360,90 1080,10 1440,50 L1440,80 L0,80 Z" />
+        </svg>
+    </section>
+
+    <!-- Monsoon Crops Section -->
+    <section class="season-section">
+        <div class="container">
+            <div class="season-header">
+                <h2 class="season-title">🌧️ Monsoon Crops</h2>
+                <span class="season-tag"><i class="ri-calendar-event-line"></i> Monsoon (June - Oct)</span>
+            </div>
+
+            <div class="crop-grid">
+                <!-- Rice -->
+                <a href="crop-detail-rice.html" class="crop-card">
+                    <div class="crop-thumb ct-rice"><img
+                            src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&q=80"
+                            alt="Rice paddy farming India" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&q=80','Rice (Paddy)')"><span
+                            class="thumb-label-overlay">Rice (Paddy)</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Rice (Paddy)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 21°C - 37°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> High Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Clayey Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">The staple food grain
+                            requiring heavily flooded fields and clayey loam soil. Grows best in monsoon conditions with
+                            high humidity.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Soybean -->
+                <a href="crop-detail-soybean.html" class="crop-card">
+                    <div class="crop-thumb ct-soybean"><img
+                            src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600&q=80"
+                            alt="Soybean crop field" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1625246333195-9aacc0a5bb00?w=600&q=80','Soybean')"><span
+                            class="thumb-label-overlay">Soybean</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Soybean</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 20°C - 30°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Well-Drained</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A highly profitable cash
+                            crop that also fixes nitrogen in the soil naturally. Excellent rotation crop for Maharashtra
+                            farmers.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Cotton -->
+                <a href="crop-detail-cotton.html" class="crop-card">
+                    <div class="crop-thumb ct-cotton"><img
+                            src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80"
+                            alt="Cotton crop field India" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80','Cotton')"><span
+                            class="thumb-label-overlay">Cotton</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Cotton</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 21°C - 30°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Black Soil</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A major fiber crop
+                            requiring black soil (Regur) and predominantly sunny days. Vidarbha's primary cash crop for
+                            decades.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Maize -->
+                <a href="crop-detail-maize.html" class="crop-card">
+                    <div class="crop-thumb ct-maize"><img
+                            src="https://images.unsplash.com/photo-1601593346740-925612772716?w=600&q=80"
+                            alt="Maize corn field farming" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1601593346740-925612772716?w=600&q=80','Maize')"><span
+                            class="thumb-label-overlay">Maize</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Maize (Corn)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 21°C - 30°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A versatile cereal used
+                            for food, feed, and industry. High-yield maize varieties can give up to 6–8 tonnes per
+                            hectare in Maharashtra.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Groundnut -->
+                <a href="crop-detail-groundnut.html" class="crop-card">
+                    <div class="crop-thumb ct-groundnut"><img
+                            src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80"
+                            alt="Groundnut peanut crop" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80','Groundnut')"><span
+                            class="thumb-label-overlay">Groundnut</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Groundnut (Peanut)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 25°C - 30°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low-Moderate</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A key oilseed crop that
+                            fixes atmospheric nitrogen. Drought-tolerant and suitable for semi-arid regions of
+                            Maharashtra and Andhra Pradesh.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Jowar -->
+                <a href="crop-detail-jowar.html" class="crop-card">
+                    <div class="crop-thumb ct-jowar"><img
+                            src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80"
+                            alt="Jowar sorghum crop field" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600&q=80','Jowar')"><span
+                            class="thumb-label-overlay">Jowar</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Jowar (Sorghum)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 26°C - 32°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Medium Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A drought-resistant
+                            ancient grain. Jowar feeds both humans and livestock and is a staple for Marathwada and
+                            Solapur districts.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Bajra -->
+                <a href="crop-detail-bajra.html" class="crop-card">
+                    <div class="crop-thumb ct-bajra"><img
+                            src="https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?w=600&q=80"
+                            alt="Bajra pearl millet crop" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?w=600&q=80','Bajra')"><span
+                            class="thumb-label-overlay">Bajra</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Bajra (Pearl Millet)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 27°C - 35°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Very Low Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">Exceptionally heat and
+                            drought-tolerant. Bajra is the lifeline crop for arid districts, offering nutrition in the
+                            harshest conditions.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Sugarcane -->
+                <a href="crop-detail-sugarcane.html" class="crop-card">
+                    <div class="crop-thumb ct-sugarcane"><img
+                            src="https://images.unsplash.com/photo-1598714805247-5dd7c6e99571?w=600&q=80"
+                            alt="Sugarcane field India" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=600&q=80','Sugarcane')"><span
+                            class="thumb-label-overlay">Sugarcane</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Sugarcane</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 20°C - 35°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Very High Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Deep Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">Maharashtra is India's
+                            second largest sugarcane producer. Primarily grown for sugar mills in Pune, Sangli, Solapur,
+                            and Kolhapur.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rabi Crops Section -->
+    <section class="season-section bg-light">
+        <div class="container">
+            <div class="season-header">
+                <h2 class="season-title">❄️ Winter Crops</h2>
+                <span class="season-tag" style="background: white;"><i class="ri-snowy-line text-blue"></i> Winter (Oct
+                    - March)</span>
+            </div>
+
+            <div class="crop-grid">
+                <!-- Wheat -->
+                <a href="crop-detail-wheat.html" class="crop-card">
+                    <div class="crop-thumb ct-wheat"><img
+                            src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80"
+                            alt="Wheat field golden harvest" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?w=600&q=80','Wheat')"><span
+                            class="thumb-label-overlay">Wheat</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Wheat</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-cold-line"></i> 10°C - 25°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Loam / Clay</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A primary winter cereal
+                            crop requiring cool growing periods and warm harvesting. Nashik and Pune districts are major
+                            wheat areas.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Mustard -->
+                <a href="crop-detail-mustard.html" class="crop-card">
+                    <div class="crop-thumb ct-mustard"><img
+                            src="https://images.unsplash.com/photo-1444021465936-c6ca81d39b84?w=600&q=80"
+                            alt="Mustard yellow flower field" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1444021465936-c6ca81d39b84?w=600&q=80','Mustard')"><span
+                            class="thumb-label-overlay">Mustard</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Mustard</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-cold-line"></i> 15°C - 25°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">An essential oilseed crop
+                            that flourishes in cool winters with minimal irrigation. Bright yellow fields bloom as an
+                            iconic winter panorama.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Chickpea / Gram -->
+                <a href="crop-detail-chickpea.html" class="crop-card">
+                    <div class="crop-thumb ct-gram"><img
+                            src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600&q=80"
+                            alt="Chickpea gram crop field" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1615485925600-97237c4fc1ec?w=600&q=80','Chickpea')"><span
+                            class="thumb-label-overlay">Chickpea</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Chickpea (Gram / Harbhara)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-cold-line"></i> 15°C - 25°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy/Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">India's most important
+                            pulse crop. Maharashtra grows Desi and Kabuli varieties, contributing significantly to
+                            protein-rich food security.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Peas -->
+                <a href="crop-detail-peas.html" class="crop-card">
+                    <div class="crop-thumb ct-peas"><img
+                            src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600&q=80"
+                            alt="Green peas crop farming" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600&q=80','Garden Peas')"><span
+                            class="thumb-label-overlay">Garden Peas</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Garden Peas (Matar)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-cold-line"></i> 7°C - 20°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A cool-season crop that
+                            matures quickly. High-value vegetable with strong market demand; ideal for Nasik and Satara
+                            farmers.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Sunflower -->
+                <a href="crop-detail-sunflower.html" class="crop-card">
+                    <div class="crop-thumb ct-sunflower"><img
+                            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+                            alt="Sunflower field farming" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80','Sunflower')"><span
+                            class="thumb-label-overlay">Sunflower</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Sunflower</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-cold-line"></i> 18°C - 28°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low-Moderate</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A premium oilseed crop
+                            with good drought tolerance. Sunflower oil is highly valued; suitable as a Rabi crop in
+                            south Maharashtra.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Barley -->
+                <a href="crop-detail-barley.html" class="crop-card">
+                    <div class="crop-thumb ct-barley"><img
+                            src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80"
+                            alt="Barley crop field" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600&q=80','Barley')"><span
+                            class="thumb-label-overlay">Barley</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Barley (Jav)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-cold-line"></i> 10°C - 20°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy/Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A hardy cereal crop used
+                            for animal feed, malting, and health food. Barley thrives in poor soils where wheat
+                            struggles.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Tur Dal -->
+                <a href="crop-detail-turdal.html" class="crop-card">
+                    <div class="crop-thumb ct-toor"><img
+                            src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600&q=80"
+                            alt="Tur dal pigeon pea crop" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=600&q=80','Tur Dal')"><span
+                            class="thumb-label-overlay">Tur Dal</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Tur Dal (Pigeon Pea)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 18°C - 30°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Low Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy/Clay</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">Maharashtra is India's top
+                            Tur Dal producer. A long-duration drought-resistant pulse crop, vital for food security and
+                            income.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zaid Crops Section -->
+    <section class="season-section">
+        <div class="container">
+            <div class="season-header">
+                <h2 class="season-title">☀️ Summer Crops</h2>
+                <span class="season-tag"><i class="ri-sun-line text-secondary"></i> Summer (March - June)</span>
+            </div>
+
+            <div class="crop-grid">
+                <!-- Watermelon -->
+                <a href="crop-detail-watermelon.html" class="crop-card">
+                    <div class="crop-thumb ct-watermelon"><img
+                            src="https://images.unsplash.com/photo-1589984662646-e7b2e4962f18?w=600&q=80"
+                            alt="Watermelon crop farming" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1589984662646-e7b2e4962f18?w=600&q=80','Watermelon')"><span
+                            class="thumb-label-overlay">Watermelon</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Watermelon</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 25°C - 35°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> High Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A refreshing summer fruit
+                            requiring sandy soil, intense heat, and substantial irrigation. Lucrative crop with
+                            excellent summer market price.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Cucumber -->
+                <a href="crop-detail-cucumber.html" class="crop-card">
+                    <div class="crop-thumb ct-cucumber"><img
+                            src="https://images.unsplash.com/photo-1568584711271-6bf85f84e6c5?w=600&q=80"
+                            alt="Cucumber crop farming" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1568584711271-6bf85f84e6c5?w=600&q=80','Cucumber')"><span
+                            class="thumb-label-overlay">Cucumber</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Cucumber (Kakdi)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 20°C - 30°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A quick-growing creeper
+                            crop perfect for the short summer gap. Popular in urban markets with a 40–50 day maturity
+                            cycle.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Muskmelon -->
+                <a href="crop-detail-muskmelon.html" class="crop-card">
+                    <div class="crop-thumb ct-melon"><img
+                            src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80"
+                            alt="Muskmelon crop farming" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80','Muskmelon')"><span
+                            class="thumb-label-overlay">Muskmelon</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Muskmelon (Kharbooj)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 25°C - 38°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy / Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A high-value summer fruit
+                            with sweet aroma and thick flesh. Grown along riverbanks and in the Marathwada region for
+                            peak rewards.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Pumpkin -->
+                <a href="crop-detail-pumpkin.html" class="crop-card">
+                    <div class="crop-thumb ct-pumpkin"><img
+                            src="https://images.unsplash.com/photo-1568584711475-e0d94f4a5f8b?w=600&q=80"
+                            alt="Pumpkin crop farming India" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=600&q=80','Pumpkin')"><span
+                            class="thumb-label-overlay">Pumpkin</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Pumpkin (Bhopla)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 22°C - 32°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Loam / Clay</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A nutritious summer
+                            vegetable with a long shelf life. Pumpkin vines are vigorous and productive, giving returns
+                            within 60–70 days.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Bitter Gourd -->
+                <a href="crop-detail-bittergourd.html" class="crop-card">
+                    <div class="crop-thumb ct-bittergourd"><img
+                            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80"
+                            alt="Bitter gourd vegetable crop" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1579613832125-5aca75f1b3e6?w=600&q=80','Bitter Gourd')"><span
+                            class="thumb-label-overlay">Bitter Gourd</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Bitter Gourd (Karela)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 24°C - 36°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Sandy Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A medicinal and culinary
+                            creeper with strong market demand due to its anti-diabetic properties. Short duration with
+                            high repeat harvests.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Lady Finger -->
+                <a href="crop-detail-ladyfinger.html" class="crop-card">
+                    <div class="crop-thumb ct-ladyfinger"><img
+                            src="https://images.unsplash.com/photo-1604727374679-83de1ed9de38?w=600&q=80"
+                            alt="Lady finger okra crop" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1604727374679-83de1ed9de38?w=600&q=80','Lady Finger')"><span
+                            class="thumb-label-overlay">Lady Finger</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Lady Finger (Bhendi)</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 25°C - 35°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">A popular warm-season
+                            vegetable with continuous harvesting over 3–4 months. High demand in urban markets makes it
+                            very profitable.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+
+                <!-- Tomato -->
+                <a href="crop-detail-tomato.html" class="crop-card">
+                    <div class="crop-thumb ct-tomato"><img
+                            src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&q=80"
+                            alt="Tomato crop farming India" loading="lazy" class="crop-thumb-img"
+                            onclick="openLightbox(event,'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&q=80','Tomato')"><span
+                            class="thumb-label-overlay">Tomato</span><span class="thumb-zoom-icon"><i
+                                class="ri-zoom-in-line"></i></span></div>
+                    <div class="crop-info">
+                        <h3 class="crop-name">Tomato</h3>
+                        <div class="crop-meta">
+                            <span class="meta-item"><i class="ri-temp-hot-line"></i> 20°C - 26°C</span>
+                            <span class="meta-item"><i class="ri-drop-line"></i> Moderate Water</span>
+                            <span class="meta-item"><i class="ri-earth-line"></i> Fertile Loam</span>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px;">Maharashtra is a major
+                            tomato-producing state. Nashik is known as the 'Tomato Capital'. High return crop with
+                            strong processing industry demand.</p>
+                        <span class="crop-action">View Intelligence <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Crop Chat (populated by gemini-ai.js) -->
+    <div class="container" id="crop-ai-chat" style="padding-bottom: 20px;"></div>
+
+    <script src="script.js"></script>
+    <script src="gemini-ai.js"></script>
+    <script>
+        // Crop Search Filtering
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('crop-search');
+            const cropCards = document.querySelectorAll('.crop-card');
+            const seasonSections = document.querySelectorAll('.season-section');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+
+                    cropCards.forEach(card => {
+                        const cropHeader = card.querySelector('.crop-name');
+                        if (cropHeader) {
+                            const cropName = cropHeader.innerText.toLowerCase().trim();
+                            if (term === "" || cropName.includes(term)) {
+                                card.style.display = 'flex';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+
+                    // Hide season sections if no crops are visible
+                    seasonSections.forEach(section => {
+                        const visibleCards = Array.from(section.querySelectorAll('.crop-card')).filter(c => c.style.display !== 'none');
+                        if (term && visibleCards.length === 0) {
+                            section.style.display = 'none';
+                        } else {
+                            section.style.display = 'block';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+    <!-- Lightbox -->
+    <div class="lb-overlay" id="lbOverlay" onclick="if(event.target===this)closeLightbox()">
+        <div class="lb-box">
+            <button class="lb-close" onclick="closeLightbox()"><i class="ri-close-line"></i></button>
+            <img class="lb-img" id="lbImg" src="" alt="">
+            <div class="lb-caption" id="lbCaption"></div>
+            <div class="lb-hint">Press Esc to close</div>
+        </div>
+    </div>
+    <script>
+        function openLightbox(e, src, caption) { e.preventDefault(); e.stopPropagation(); var o = document.getElementById('lbOverlay'); document.getElementById('lbImg').src = src; document.getElementById('lbCaption').textContent = caption; o.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeLightbox() { document.getElementById('lbOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+    <script>
+        // ===== SMART SHETKARI: Crop Image Enforcer =====
+        // Verified Unsplash photo IDs — strictly matched to each crop
+        const CROP_IMAGES = {
+            'crop-detail-rice.html': { src: 'assets/crops/rice.png', alt: 'Rice paddy field farming India' },
+            'crop-detail-wheat.html': { src: 'assets/crops/wheat.png', alt: 'Golden wheat crop ready for harvest' },
+            'crop-detail-soybean.html': { src: 'assets/crops/soybean.png', alt: 'Soybean pods on plant green field' },
+            'crop-detail-cotton.html': { src: 'assets/crops/cotton.png', alt: 'White cotton bolls on cotton plant' },
+            'crop-detail-maize.html': { src: 'assets/crops/maize.png', alt: 'Yellow maize corn cobs on stalks' },
+            'crop-detail-groundnut.html': { src: 'assets/crops/groundnut.png', alt: 'Groundnut peanut crop with pods' },
+            'crop-detail-jowar.html': { src: 'assets/crops/jowar.png', alt: 'Jowar sorghum grain crop field India' },
+            'crop-detail-bajra.html': { src: 'assets/crops/bajra.png', alt: 'Bajra pearl millet cylindrical spike' },
+            'crop-detail-sugarcane.html': { src: 'assets/crops/sugarcane.png', alt: 'Tall sugarcane plant field India' },
+            'crop-detail-mustard.html': { src: 'assets/crops/mustard.png', alt: 'Yellow mustard flower field India' },
+            'crop-detail-chickpea.html': { src: 'assets/crops/chickpea.png', alt: 'Chickpea gram pods on plant' },
+            'crop-detail-peas.html': { src: 'assets/crops/peas.png', alt: 'Green garden pea pods on vine' },
+            'crop-detail-sunflower.html': { src: 'assets/crops/sunflower.png', alt: 'Sunflower field in bloom India' },
+            'crop-detail-barley.html': { src: 'assets/crops/barley.png', alt: 'Barley grain crop field harvest' },
+            'crop-detail-turdal.html': { src: 'assets/crops/turdal.png', alt: 'Tur dal pigeon pea pods on shrub' },
+            'crop-detail-watermelon.html': { src: 'assets/crops/watermelon.png', alt: 'Watermelon fruits growing in farm' },
+            'crop-detail-cucumber.html': { src: 'assets/crops/cucumber.jpg', alt: 'Fresh green cucumber hanging on vine with yellow flowers farm' },
+            'crop-detail-muskmelon.html': { src: 'assets/crops/muskmelon.jpg', alt: 'Muskmelon cantaloupe fruits in farm field India' },
+            'crop-detail-pumpkin.html': { src: 'https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=600&q=85', alt: 'Orange pumpkin crop harvest farm' },
+            'crop-detail-bittergourd.html': { src: 'assets/crops/bittergourd.jpg', alt: 'Bitter gourd karela hanging on vine farm India' },
+            'crop-detail-ladyfinger.html': { src: 'assets/crops/ladyfinger.jpg', alt: 'Lady finger okra plant with green pods and yellow flower farm India' },
+            'crop-detail-tomato.html': { src: 'assets/crops/tomato.png', alt: 'Red ripe tomatoes on plant India' }
+        };
+
+        const FALLBACK = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('a.crop-card').forEach(function (card) {
+                var href = card.getAttribute('href');
+                var data = CROP_IMAGES[href];
+                var img = card.querySelector('.crop-thumb-img');
+                if (!img) {
+                    // No img tag yet — create one
+                    var thumb = card.querySelector('.crop-thumb');
+                    if (thumb) {
+                        // Remove old emoji spans
+                        thumb.querySelectorAll('.thumb-icon').forEach(function (s) { s.remove(); });
+                        img = document.createElement('img');
+                        img.className = 'crop-thumb-img';
+                        img.loading = 'lazy';
+                        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease;';
+                        thumb.insertBefore(img, thumb.firstChild);
+                    }
+                }
+                if (img && data) {
+                    img.src = data.src;
+                    img.alt = data.alt;
+                    img.onerror = function () { this.src = FALLBACK; };
+                    // Update lightbox onclick
+                    img.onclick = function (e) {
+                        e.preventDefault(); e.stopPropagation();
+                        openLightbox(e, data.src, data.alt);
+                    };
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

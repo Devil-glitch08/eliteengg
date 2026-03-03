@@ -1,0 +1,1144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizers & Pesticides Guide - Smart Shetkari</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Additional Styles -->
+    <style>
+        .guide-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, rgba(200, 230, 201, 0.5), rgba(165, 214, 167, 0.3));
+            text-align: center;
+        }
+
+        .guide-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .guide-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            margin: 40px auto;
+            max-width: 600px;
+            background: var(--bg-white);
+            padding: 8px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .info-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .info-card.chemical::before {
+            background: #FF9800;
+        }
+
+        .info-card.organic::before {
+            background: #4CAF50;
+        }
+
+        .info-card.pest::before {
+            background: #F44336;
+        }
+
+        .card-header-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .chemical .card-header-icon {
+            color: #FF9800;
+        }
+
+        .organic .card-header-icon {
+            color: #4CAF50;
+        }
+
+        .pest .card-header-icon {
+            color: #F44336;
+        }
+
+        /* Calculator Styles */
+        .calculator-section {
+            padding: 80px 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .calc-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-group label {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .calc-input {
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .calc-result {
+            display: none;
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Calculator Styles */
+        .calculator-section {
+            padding: 80px 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .calc-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-group label {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .calc-input {
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .calc-result {
+            display: none;
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .info-list li::before {
+            content: '\EB7A';
+            font-family: 'remixicon';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+        }
+
+        /* Safety Section */
+        .safety-section {
+            background: #FFF3E0;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            margin: 60px 0;
+            border: 1px solid #FFE0B2;
+        }
+
+        .safety-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .safety-header i {
+            font-size: 2.5rem;
+            color: #FF9800;
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .safety-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .safety-item i {
+            font-size: 2rem;
+            color: #FF9800;
+        }
+
+        /* Shop Locator */
+        .locator-section {
+            background: var(--bg-white);
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .locator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .locator-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .locator-map-placeholder {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            background: #E0E0E0;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .map-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: radial-gradient(var(--text-main) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <header class="header bg-white" id="header" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-bottom: none;">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"
+                style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <!-- Modern SVG Logo -->
+                <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4CAF50" />
+                            <stop offset="100%" stop-color="#2E7D32" />
+                        </linearGradient>
+                        <linearGradient id="sunGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FF9800" />
+                            <stop offset="100%" stop-color="#FFC107" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="url(#sunGrad)" stroke-width="4"
+                        stroke-dasharray="140 100" stroke-linecap="round" transform="rotate(-45 50 50)" />
+                    <circle cx="80" cy="25" r="5" fill="#FFC107" />
+                    <path d="M 68 37 L 80 25" stroke="#FFC107" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 50 20 C 85 20 85 55 85 55 C 85 55 85 85 50 85 C 15 85 15 50 15 50 C 15 50 15 20 50 20 Z"
+                        fill="url(#leafGrad)" opacity="0.9" />
+                    <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="3"
+                        stroke-linejoin="round" />
+                    <circle cx="65" cy="25" r="3" fill="#FFFFFF" />
+                    <path d="M 50 60 L 35 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="35" cy="45" r="3" fill="#FFFFFF" />
+                </svg>
+                <span
+                    style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #2E7D32, #1B5E20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Smart
+                    Shetkari</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link active dropdown-toggle">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item active"><i
+                                        class="ri-test-tube-line"></i> AI Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                            <li><a href="calendar.html" class="dropdown-item"><i class="ri-calendar-event-line"></i>
+                                    Smart Crop
+                                    Calendar</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                            <li><a href="diary.html" class="dropdown-item"><i class="ri-book-3-line"></i> Farmer Smart
+                                    Diary</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select">
+                    <option value="en">EN</option>
+                    <option value="mr">मराठी</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ri-sun-fill"></i>
+                </button>
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Guide Hero -->
+    <section class="guide-hero"
+        style="padding: 120px 0 0; background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #388E3C 70%, #66BB6A 100%); text-align: center; overflow: hidden; position: relative;">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="water-badge"
+                style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: white; display: inline-flex; align-items: center; gap: 8px; backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 50px; font-size: 0.875rem; font-weight: 600; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.3);">
+                <i class="ri-book-read-line"></i> Comprehensive Guide
+            </div>
+            <h1 class="guide-title"
+                style="font-size: clamp(2.5rem, 5vw, 4rem); color: white; margin-bottom: 20px; text-shadow: 0 2px 20px rgba(0,0,0,0.2);">
+                🌱 Fertilizers & Pesticides</h1>
+            <p class="guide-subtitle"
+                style="font-size: 1.2rem; color: rgba(255,255,255,0.85); max-width: 700px; margin: 0 auto 30px; line-height: 1.7;">
+                Make informed decisions on organic and chemical inputs. Maximize yield while keeping soil healthy and
+                protecting crops from pests, disease, and nutrient stress.</p>
+
+            <!-- Quick Nutrient Pills -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px;">
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">🌿
+                    N - Nitrogen (Leaf Growth)</span>
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">🌸
+                    P - Phosphorus (Root & Flower)</span>
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">🍎
+                    K - Potassium (Fruit & Strength)</span>
+                <span
+                    style="background: rgba(255,255,255,0.2); color: white; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">⚗️
+                    Ca, Mg, S, Zn (Micro)</span>
+            </div>
+
+            <!-- Stats -->
+            <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; padding: 20px 0;">
+                <div style="color: white; text-align: center;">
+                    <h3 style="font-size: 2rem; font-weight: 700;">30%</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Yield Increase with NPK</p>
+                </div>
+                <div style="color: white; text-align: center;">
+                    <h3 style="font-size: 2rem; font-weight: 700;">₹35,000</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Avg. Govt. Subsidy Saved</p>
+                </div>
+                <div style="color: white; text-align: center;">
+                    <h3 style="font-size: 2rem; font-weight: 700;">50+</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Pesticides Covered</p>
+                </div>
+            </div>
+
+            <div class="tabs-container"
+                style="max-width: 500px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); margin: 20px auto 0;">
+                <button class="tab-btn active" onclick="switchTab('fertilizers')"
+                    style="color: white;">Fertilizers</button>
+                <button class="tab-btn" onclick="switchTab('pesticides')"
+                    style="color: rgba(255,255,255,0.7);">Pesticides & Safety</button>
+                <button class="tab-btn" onclick="switchTab('natural')" style="color: rgba(255,255,255,0.7);">&#127807;
+                    Natural Solutions</button>
+            </div>
+        </div>
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+            style="width: 100%; display: block; margin-top: 40px;">
+            <path fill="#f0f4f8" d="M0,40 C480,80 960,0 1440,50 L1440,80 L0,80 Z" />
+        </svg>
+    </section>
+
+    <div class="container">
+        <!-- FERTILIZERS TAB -->
+        <div id="fertilizers" class="tab-content active section" style="padding-top: 0;">
+            <div class="info-grid">
+                <!-- Organic Fertilizers -->
+                <div class="info-card organic">
+                    <i class="ri-leaf-fill card-header-icon"></i>
+                    <h3 class="info-title">Organic Fertilizers</h3>
+                    <p class="text-muted mb-3" style="margin-bottom: 20px;">Natural materials enhancing soil structure
+                        and long-term fertility without damaging the ecosystem.</p>
+
+                    <h4 style="margin-bottom: 10px; font-size: 1.1rem;">Common Types:</h4>
+                    <ul class="info-list">
+                        <li><strong>Farm Yard Manure (FYM):</strong> Cow dung, urine, and litter. Apply 10-15 tonnes per
+                            hectare during basic land preparation.</li>
+                        <li><strong>Compost:</strong> Decomposed organic matter. Good for moisture retention. Apply 5-10
+                            tonnes/ha.</li>
+                        <li><strong>Vermicompost:</strong> Earthworm castings. Highly nutrient-rich. Apply 2-3
+                            tonnes/ha.</li>
+                        <li><strong>Green Manure:</strong> Growing crops like Sunhemp and ploughing them back into the
+                            soil before main crop sowing.</li>
+                    </ul>
+
+                    <div style="margin-top: 25px; padding: 15px; background: #E8F5E9; border-radius: 8px;">
+                        <strong><i class="ri-lightbulb-flash-line text-primary"></i> Best Practice:</strong> Apply
+                        organic fertilizers at least 3-4 weeks before sowing to allow proper decomposition.
+                    </div>
+                </div>
+
+                <!-- Chemical Fertilizers -->
+                <div class="info-card chemical">
+                    <i class="ri-test-tube-fill card-header-icon"></i>
+                    <h3 class="info-title">Chemical Fertilizers</h3>
+                    <p class="text-muted mb-3" style="margin-bottom: 20px;">Synthetic compounds providing immediate,
+                        concentrated nutrients for rapid crop growth.</p>
+
+                    <h4 style="margin-bottom: 10px; font-size: 1.1rem;">Core NPK Nutrients:</h4>
+                    <ul class="info-list">
+                        <li><strong>Urea (Nitrogen - 46%):</strong> For leafy growth. <em>Avg Usage: 50-100 kg/acre
+                                (split doses).</em></li>
+                        <li><strong>DAP (Phosphorus - 46%, N - 18%):</strong> Crucial for root development. Apply as
+                            basal dose. <em>Avg Usage: 50 kg/acre.</em></li>
+                        <li><strong>MOP (Potassium - 60%):</strong> Enhances disease resistance and grain quality.
+                            <em>Avg Usage: 20-30 kg/acre.</em>
+                        </li>
+                        <li><strong>Complex Fertilizers (e.g., 10:26:26):</strong> Balanced NPK mixtures for specific
+                            crop stages.</li>
+                    </ul>
+
+                    <div style="margin-top: 25px; padding: 15px; background: #FFF3E0; border-radius: 8px;">
+                        <strong><i class="ri-error-warning-line text-orange" style="color: #FF9800;"></i>
+                            Warning:</strong> Excessive use leads to soil degradation. Always conduct a Soil Health Card
+                        test before application.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTICIDES TAB -->
+        <div id="pesticides" class="tab-content section" style="padding-top: 0;">
+            <div class="info-grid">
+                <!-- Types of Pesticides -->
+                <div class="info-card pest">
+                    <i class="ri-bug-fill card-header-icon"></i>
+                    <h3 class="info-title">Types of Pesticides</h3>
+                    <p class="text-muted mb-3" style="margin-bottom: 20px;">Chemicals used to eliminate pests, fungi,
+                        and weeds that damage agricultural produce.</p>
+
+                    <ul class="info-list">
+                        <li><strong>Insecticides:</strong> Kills damaging insects (e.g., Chlorpyrifos, Imidacloprid).
+                            Used for Stem borers and Aphids.</li>
+                        <li><strong>Herbicides (Weedicides):</strong> Destroys unwanted weeds competing with crops
+                            (e.g., Glyphosate, Pendimethalin).</li>
+                        <li><strong>Fungicides:</strong> Prevents fungal diseases like Rust and Blight (e.g., Mancozeb,
+                            Propiconazole).</li>
+                        <li><strong>Bio-Pesticides:</strong> Natural pest control utilizing Neem oil or Trichoderma.
+                            Safer alternative to harsh chemicals.</li>
+                    </ul>
+                </div>
+
+                <!-- Application Guidelines -->
+                <div class="info-card chemical">
+                    <i class="ri-drop-fill card-header-icon"></i>
+                    <h3 class="info-title">Standard Application Rates</h3>
+                    <p class="text-muted" style="margin-bottom: 20px;">General guidelines. Always refer to the exact
+                        label instructions of individual products.</p>
+
+                    <ul class="info-list">
+                        <li><strong>Liquid Sprays:</strong> Mix 1.5 - 2.0 ml of pesticide per Liter of water. Requires
+                            roughly 150-200 Liters of mixed solution per acre.</li>
+                        <li><strong>Granules (e.g., Carbofuran):</strong> Direct broadcast into soil. Standard rate is
+                            5-10 kg per acre depending on crop density.</li>
+                        <li><strong>Timing:</strong> Spray early morning (before 9 AM) or late evening (after 4 PM) when
+                            wind is calm. Never spray during high noon heat.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Safety Measures -->
+            <div class="safety-section">
+                <div class="safety-header">
+                    <i class="ri-shield-check-fill"></i>
+                    <div>
+                        <h2 style="margin: 0; color: #E65100;">Mandatory Safety Measures</h2>
+                        <p style="margin: 5px 0 0 0; color: #F57C00;">Pesticides are highly toxic. Protect yourself and
+                            the environment.</p>
+                    </div>
+                </div>
+
+                <div class="safety-grid">
+                    <div class="safety-item">
+                        <i class="ri-mask-line"></i>
+                        <span>Wear N95/Respirator masks to avoid inhalation.</span>
+                    </div>
+                    <div class="safety-item">
+                        <i class="ri-eye-line"></i>
+                        <span>Use protective goggles to shield eyes from spray drift.</span>
+                    </div>
+                    <div class="safety-item">
+                        <i class="ri-shirt-line"></i>
+                        <span>Wear full-sleeve clothing and rubber gloves.</span>
+                    </div>
+                    <div class="safety-item">
+                        <i class="ri-windy-line"></i>
+                        <span>Spray in the direction of the wind to avoid splashback.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NATURAL FERTILIZERS & PESTICIDES TAB -->
+        <div id="natural" class="tab-content section" style="padding-top: 0;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-size: 2rem; color: var(--primary-dark);">🌿 100% Natural Fertilizers &amp; Pesticides
+                </h2>
+                <p style="color: var(--text-muted); max-width: 700px; margin: 10px auto;">Ancient Indian wisdom meets
+                    modern science. These time-tested natural solutions protect crops without poisoning the soil, water,
+                    or your family.</p>
+            </div>
+
+            <div class="info-grid">
+                <!-- Neem -->
+                <div class="info-card organic">
+                    <div class="card-header-icon">🌿</div>
+                    <h3 class="info-title">Neem-Based Products</h3>
+                    <p class="text-muted" style="margin-bottom: 16px;">One of the most powerful natural pesticides.
+                        Neem has anti-feedant, insecticidal, and fungicidal properties.</p>
+                    <ul class="info-list">
+                        <li><strong>Neem Oil (3000 ppm):</strong> Mix 5 ml/L water. Spray on leaves every 10-14 days.
+                            Controls aphids, whiteflies, mites.</li>
+                        <li><strong>Neem Cake:</strong> Apply 250-500 kg/acre in the soil. Acts as organic fertilizer
+                            (NPK 4:1:1.5) and kills soil nematodes.</li>
+                        <li><strong>Neem Leaf Extract:</strong> Boil 5 kg neem leaves in 10L water, filter, dilute
+                            1:10, and spray. Great for sucking pests.</li>
+                        <li><strong>NSKE (Neem Seed Kernel Extract 5%):</strong> Soak 5 kg crushed seeds overnight in
+                            100L water. Filter and spray for bollworm control.</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 12px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>🌾 Best for:</strong> Cotton, Vegetables, Pulses, Paddy.
+                    </div>
+                </div>
+
+                <!-- Jeevamrit / Panchagavya -->
+                <div class="info-card organic">
+                    <div class="card-header-icon">🐄</div>
+                    <h3 class="info-title">Jeevamrit &amp; Panchagavya</h3>
+                    <p class="text-muted" style="margin-bottom: 16px;">Traditional Indian bio-stimulants made from
+                        cow-derived products. Boost plant immunity and soil microbial activity.</p>
+                    <ul class="info-list">
+                        <li><strong>Jeevamrit:</strong> Mix 10L cow dung, 10L cow urine, 2 kg jaggery, 2 kg gram
+                            flour in 200L water. Ferment 3-5 days. Use 200L per acre every 15 days.</li>
+                        <li><strong>Panchagavya:</strong> Mix cow dung (1 part), cow urine (1 part), milk, curd, ghee.
+                            Dilute 3% (30 ml/L) and spray as foliar. Improves fruiting and immunity.</li>
+                        <li><strong>Benefits:</strong> Enhances root growth, increases beneficial soil microbes,
+                            improves soil aeration, reduces input costs by 60%.</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 12px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>🌾 Best for:</strong> All field crops, especially certified organic farming.
+                    </div>
+                </div>
+
+                <!-- Dashaparni Ark -->
+                <div class="info-card pest" style="--pest-color: #4CAF50;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px; color: #388E3C;">🍃</div>
+                    <h3 class="info-title">Dashaparni Ark (10-Leaf Spray)</h3>
+                    <p class="text-muted" style="margin-bottom: 16px;">A powerful natural pesticide brewed from 10
+                        bitter, insect-repelling leaves. Proven effective against most field pests.</p>
+                    <ul class="info-list">
+                        <li><strong>Ingredients:</strong> Neem, Papaya, Custard Apple, Bel, Dhatura, Tulsi,
+                            Pomegranate, Drumstick, Marigold, Oleander leaves.</li>
+                        <li><strong>Recipe:</strong> Take 2 kg each of the 10 leaves, crush and add to 200L water with
+                            200g chili paste. Cover and ferment for 30 days.</li>
+                        <li><strong>Usage:</strong> Dilute 3L Dashaparni in 100L water. Spray on foliage. Repeat every
+                            10 days.</li>
+                        <li><strong>Effective against:</strong> Helicoverpa bollworm, Pod borer, Spodoptera, Aphids,
+                            Thrips, Mites.</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 12px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>🌾 Cost:</strong> Nearly zero — made from farm waste.
+                    </div>
+                </div>
+
+                <!-- Cow Urine / Butter milk -->
+                <div class="info-card organic">
+                    <div class="card-header-icon">🧴</div>
+                    <h3 class="info-title">Cow Urine &amp; Natural Sprays</h3>
+                    <p class="text-muted" style="margin-bottom: 16px;">Cow urine (Gomutra) is a proven antifungal and
+                        insect-repellant. Use as a soil drench or foliar spray.</p>
+                    <ul class="info-list">
+                        <li><strong>Gomutra Spray:</strong> Dilute 1 part fresh cow urine in 10 parts water. Spray on
+                            crops every 7 days. Controls fungal diseases like powdery mildew.</li>
+                        <li><strong>Buttermilk + Turmeric:</strong> Mix 200 ml curd-water with 5g turmeric per liter.
+                            Spray to prevent blights and fungal spots.</li>
+                        <li><strong>Chili-Garlic Spray:</strong> Blend 100g garlic + 10 green chilies + 1L water.
+                            Strain and dilute 1:10. Repels most crawling and sucking pests.</li>
+                        <li><strong>Ash Mulch:</strong> Broadcast wood ash on soil at 2 bags/acre. Controls soil
+                            pests, improves potassium, and raises pH.</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 12px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>✅ Zero Cost, Zero Chemical</strong> — Safe for human consumption and environment.
+                    </div>
+                </div>
+
+                <!-- Biofertilizers -->
+                <div class="info-card organic">
+                    <div class="card-header-icon">🔬</div>
+                    <h3 class="info-title">Biofertilizers (Microbial Inoculants)</h3>
+                    <p class="text-muted" style="margin-bottom: 16px;">Government-approved microbial cultures that
+                        naturally fix nitrogen and make phosphorus available to plants.</p>
+                    <ul class="info-list">
+                        <li><strong>Rhizobium:</strong> Seed treatment for pulses (600g/ha). Fixes atmospheric N.
+                            Saves 30-40 kg Urea per acre.</li>
+                        <li><strong>Azospirillum:</strong> For rice, wheat, sugarcane. Apply 3 packets/ha as seed
+                            coating + soil drench. Provides about 15-20 kg N/ha.</li>
+                        <li><strong>PSB (Phosphate Solubilizing Bacteria):</strong> Unlocks fixed phosphorus in soil.
+                            Reduces DAP use by 25%. Apply 600g/ha.</li>
+                        <li><strong>Mycorrhiza:</strong> Expands root surface 100x. Mix 5g/kg seeds at sowing.
+                            Drastically reduces water and fertilizer requirement.</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 12px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>💰 Available at:</strong> Krishi Vigyan Kendras (KVKs) and e-retailers at ₹50-150 per
+                        packet.
+                    </div>
+                </div>
+
+                <!-- Trap Crops -->
+                <div class="info-card organic">
+                    <div class="card-header-icon">🪤</div>
+                    <h3 class="info-title">Natural Pest Control: Traps &amp; Barriers</h3>
+                    <p class="text-muted" style="margin-bottom: 16px;">Non-chemical methods to manage pests at the
+                        field level — proven, affordable, and government-supported.</p>
+                    <ul class="info-list">
+                        <li><strong>Yellow Sticky Traps:</strong> Hang 6-8 per acre at crop canopy height. Highly
+                            effective for whitefly, thrips, and leafminers.</li>
+                        <li><strong>Pheromone Traps:</strong> Attracted male moths prevent mating. Use species-specific
+                            lures (e.g., Helilure for Helicoverpa). Place 5-6 per acre.</li>
+                        <li><strong>Light Traps:</strong> LED or bulb traps at 1 per 5 acres at night. Attracts and
+                            kills adult borers and cutworms.</li>
+                        <li><strong>Trap Crops (e.g., Marigold border):</strong> Plant marigold at field borders to
+                            attract spider mites and bollworms away from the main crop.</li>
+                        <li><strong>Bird Perches:</strong> Install T-shaped bamboo poles (10 per acre). Birds
+                            naturally remove insects from crop canopy.</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 12px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>🌾 Subsidy:</strong> State Agriculture Departments provide up to 50% subsidy on
+                        pheromone traps.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Natural Farming Tip Banner -->
+            <div
+                style="background: linear-gradient(135deg, #1B5E20, #2E7D32); border-radius: 20px; padding: 40px; color: white; text-align: center; margin-bottom: 60px;">
+                <h3 style="font-size: 1.75rem; margin-bottom: 15px;">💡 Smart Shetkari Natural Farming Tip</h3>
+                <p style="font-size: 1.05rem; opacity: 0.9; max-width: 750px; margin: 0 auto 20px; line-height: 1.7;">
+                    Combine Jeevamrit (soil fertility) + Dashaparni Ark (pest control) + Yellow Sticky Traps (pest
+                    monitoring) for a complete Zero-Budget Natural Farming (ZBNF) system. Farmers following this
+                    approach have reported <strong>40-60% input cost</strong> savings.
+                </p>
+                <a href="ai-advisor.html" class="btn btn-white"
+                    style="display: inline-block; padding: 12px 32px; border-radius: 50px;">🤖 Ask AI Advisor for
+                    Customized Natural Plan</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Locator Section -->
+    <section class="locator-section">
+        <div class="container locator-container">
+            <div class="locator-content">
+                <span class="section-subtitle">Local Procurement</span>
+                <h2 class="section-title">Find Nearby Krushi Kendras</h2>
+                <p class="text-muted" style="margin-bottom: 24px;">Locate verified agricultural centers, seed providers,
+                    and fertilizer shops authorized by the government in your vicinity.</p>
+
+                <ul class="places-list" id="locator-places-data" style="list-style: none; padding: 0;">
+                    <!-- Populated by JS -->
+                    <li
+                        style="padding: 15px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; background: var(--bg-light);">
+                        <div>
+                            <strong style="display: block; font-size: 1.1rem; margin-bottom: 4px;">Kisan Krushi
+                                Kendra</strong>
+                            <span class="text-muted" style="font-size: 0.875rem;"><i
+                                    class="ri-map-pin-line text-primary"></i> Market Yard Road</span>
+                        </div>
+                        <span
+                            style="color: var(--primary); font-weight: 600; background: #E8F5E9; padding: 4px 10px; border-radius: 4px;">1.2
+                            km</span>
+                    </li>
+                    <li
+                        style="padding: 15px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; background: var(--bg-light);">
+                        <div>
+                            <strong style="display: block; font-size: 1.1rem; margin-bottom: 4px;">Shivneri Agro
+                                Center</strong>
+                            <span class="text-muted" style="font-size: 0.875rem;"><i
+                                    class="ri-map-pin-line text-primary"></i> Main Highway</span>
+                        </div>
+                        <span
+                            style="color: var(--primary); font-weight: 600; background: #E8F5E9; padding: 4px 10px; border-radius: 4px;">2.5
+                            km</span>
+                    </li>
+                </ul>
+
+                <button class="btn btn-outline w-100 mt-3"><i class="ri-search-eye-line"></i> View All Nearby
+                    Shops</button>
+            </div>
+
+            <div class="locator-map-placeholder">
+                <div class="map-bg"></div>
+                <i class="ri-map-2-line"
+                    style="font-size: 3rem; color: var(--primary); opacity: 0.5; margin-bottom: 10px; z-index: 1;"></i>
+                <p style="z-index: 1; font-weight: 500;">Interactive Map View</p>
+                <div style="position: absolute; top: 40%; left: 40%; color: #F44336; font-size: 1.5rem; z-index: 2;"><i
+                        class="ri-map-pin-fill"></i></div>
+                <div
+                    style="position: absolute; top: 30%; right: 20%; color: var(--primary); font-size: 1.5rem; z-index: 2;">
+                    <i class="ri-store-2-fill"></i>
+                </div>
+                <div
+                    style="position: absolute; bottom: 30%; left: 30%; color: var(--primary); font-size: 1.5rem; z-index: 2;">
+                    <i class="ri-store-2-fill"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fertilizer Calculator Section -->
+    <section class="calculator-section" id="calc-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">AI Assistant</span>
+                <h2 class="section-title">Fertilizer & Pesticide Calculator</h2>
+                <p class="text-muted">Enter your details to get a precise application schedule for your farm.</p>
+            </div>
+
+            <div class="calc-container">
+                <div class="calc-form">
+                    <div class="calc-group">
+                        <label for="calc-crop">Select Your Crop</label>
+                        <select id="calc-crop" class="calc-input">
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice (Paddy)</option>
+                            <option value="soybean">Soybean</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="tomato">Tomato</option>
+                        </select>
+                    </div>
+                    <div class="calc-group">
+                        <label for="calc-area">Land Area (Acres)</label>
+                        <input type="number" id="calc-area" class="calc-input" placeholder="e.g. 5" min="1">
+                    </div>
+                </div>
+                <button id="btn-calculate-fert" class="btn btn-primary w-100">Calculate Requirements</button>
+
+                <div id="fert-result" class="calc-result mt-4">
+                    <h3 class="mb-3 text-main">Recommended Plan</h3>
+                    <div class="result-item">
+                        <span><strong>Nitrogen (N) Needed:</strong></span>
+                        <span id="res-n">-- kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span><strong>Phosphorus (P) Needed:</strong></span>
+                        <span id="res-p">-- kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span><strong>Potassium (K) Needed:</strong></span>
+                        <span id="res-k">-- kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span><strong>Recommended Pesticide:</strong></span>
+                        <span id="res-pest">--</span>
+                    </div>
+                    <p class="mt-3 text-muted" style="font-size: 0.85rem;">*These are estimated values. Consult an
+                        expert for precise soil testing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab Switching Script -->
+    <script>
+        function switchTab(tabId) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Calculator Logic
+        document.getElementById('btn-calculate-fert').addEventListener('click', () => {
+            const crop = document.getElementById('calc-crop').value;
+            const area = parseFloat(document.getElementById('calc-area').value);
+            const resultDiv = document.getElementById('fert-result');
+
+            if (!area || area <= 0) {
+                alert("Please enter a valid land area.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-calculate-fert');
+            btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Calculating...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const data = {
+                    wheat: { n: 50, p: 25, k: 15, pest: 'Propanil 1.5L' },
+                    rice: { n: 60, p: 30, k: 20, pest: 'Pretilachlor 1L' },
+                    soybean: { n: 30, p: 60, k: 40, pest: 'Imazethapyr 0.5L' },
+                    cotton: { n: 80, p: 40, k: 40, pest: 'Imidacloprid 200ml' },
+                    tomato: { n: 100, p: 50, k: 50, pest: 'Mancozeb 2kg' }
+                };
+
+                const rec = data[crop];
+                document.getElementById('res-n').innerText = (rec.n * area).toLocaleString() + ' kg';
+                document.getElementById('res-p').innerText = (rec.p * area).toLocaleString() + ' kg';
+                document.getElementById('res-k').innerText = (rec.k * area).toLocaleString() + ' kg';
+                document.getElementById('res-pest').innerText = rec.pest;
+
+                resultDiv.style.display = 'block';
+                btn.innerHTML = 'Calculate Requirements';
+                btn.disabled = false;
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 1000);
+        });
+    </script>
+
+    <!-- AI Fertilizer Calculator Section (populated by gemini-ai.js) -->
+    <div class="container" style="padding-bottom: 60px;">
+        <div id="fert-ai-section"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="gemini-ai.js"></script>
+</body>
+
+</html>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Branding -->
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo logo">
+                    <i class="ri-leaf-fill"></i> Smart Shetkari
+                </a>
+                <p class="footer-desc" data-i18n="footer-desc">Empowering the Indian farming community with
+                    data-driven AI insights,
+                    localized weather, and a commitment to sustainable agriculture.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="ri-facebook-fill"></i></a>
+                    <a href="#" class="social-link"><i class="ri-twitter-x-fill"></i></a>
+                    <a href="#" class="social-link"><i class="ri-instagram-line"></i></a>
+                    <a href="#" class="social-link"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links-group">
+                <h4 class="footer-title" data-i18n="footer-platform">Platform</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="ai-advisor.html" data-i18n="nav-ai">AI Advisor</a></li>
+                    <li><a href="crops.html" data-i18n="nav-crops">Crop Guide</a></li>
+                    <li><a href="#">Weather Forecast</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-links-group">
+                <h4 class="footer-title" data-i18n="footer-support">Support</h4>
+                <ul class="footer-links">
+
+                    <li><a href="https://www.india.gov.in/topics/agriculture" target="_blank" rel="noopener">Govt
+                            Schemes</a></li>
+                    <li><a href="#">Krishi Vigyan Kendra</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-links-group">
+                <h4 class="footer-title" data-i18n="footer-contact">Contact</h4>
+                <ul class="footer-links">
+                    <li><i class="ri-map-pin-line"></i> Pune, Maharashtra</li>
+                    <li><i class="ri-mail-line"></i> eliteengineers111@gmail.com</li>
+
+                    <li><a href="contact.html" style="color: var(--primary-light);"><i
+                                class="ri-customer-service-2-line"></i> Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Smart Shetkari. Empowering Farmers with AI.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Tab Switching Script -->
+<script>
+    function switchTab(tabId) {
+        // Update buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Update content
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    // Calculator Logic
+    document.getElementById('btn-calculate-fert').addEventListener('click', () => {
+        const crop = document.getElementById('calc-crop').value;
+        const area = parseFloat(document.getElementById('calc-area').value);
+        const resultDiv = document.getElementById('fert-result');
+
+        if (!area || area <= 0) {
+            alert("Please enter a valid land area.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-calculate-fert');
+        btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Calculating...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            const data = {
+                wheat: { n: 50, p: 25, k: 15, pest: 'Propanil 1.5L' },
+                rice: { n: 60, p: 30, k: 20, pest: 'Pretilachlor 1L' },
+                soybean: { n: 30, p: 60, k: 40, pest: 'Imazethapyr 0.5L' },
+                cotton: { n: 80, p: 40, k: 40, pest: 'Imidacloprid 200ml' },
+                tomato: { n: 100, p: 50, k: 50, pest: 'Mancozeb 2kg' }
+            };
+
+            const rec = data[crop];
+            document.getElementById('res-n').innerText = (rec.n * area).toLocaleString() + ' kg';
+            document.getElementById('res-p').innerText = (rec.p * area).toLocaleString() + ' kg';
+            document.getElementById('res-k').innerText = (rec.k * area).toLocaleString() + ' kg';
+            document.getElementById('res-pest').innerText = rec.pest;
+
+            resultDiv.style.display = 'block';
+            btn.innerHTML = 'Calculate Requirements';
+            btn.disabled = false;
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 1000);
+    });
+</script>
+
+<!-- AI Fertilizer Calculator Section (populated by gemini-ai.js) -->
+<div class="container" style="padding-bottom: 60px;">
+    <div id="fert-ai-section"></div>
+</div>
+
+<script src="script.js"></script>
+<script src="gemini-ai.js"></script>
+</body>
+
+</html>

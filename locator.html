@@ -1,0 +1,652 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Shop Locator - Smart Shetkari</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .locator-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            text-align: center;
+            color: white;
+        }
+
+        .locator-hero h1 {
+            color: white;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: à¥§à¥«px;
+        }
+
+        .locator-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background: #e68a00;
+        }
+
+        /* Filter Tabs */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 0;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main Layout */
+        .locator-layout {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 30px;
+            height: calc(100vh - 350px);
+            min-height: 600px;
+            margin-bottom: 60px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .locator-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .map-container {
+                height: 400px;
+                order: -1;
+            }
+        }
+
+        /* Shop List */
+        .shop-list-container {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            overflow-y: auto;
+            box-shadow: var(--shadow-sm);
+            padding: 15px;
+        }
+
+        /* Scrollbar styling for shop list */
+        .shop-list-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .shop-list-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .shop-list-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        .shop-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        .shop-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .shop-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+
+        .shop-card.fertilizer::before {
+            background: #4CAF50;
+        }
+
+        .shop-card.pesticide::before {
+            background: #F44336;
+        }
+
+        .shop-card.seed::before {
+            background: #FF9800;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .shop-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0 0 5px 0;
+        }
+
+        .shop-type {
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .type-fert {
+            background: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .type-pest {
+            background: #FFEBEE;
+            color: #D32F2F;
+        }
+
+        .type-seed {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .shop-distance {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: #f0fdf4;
+            padding: 4px 8px;
+            border-radius: 50px;
+        }
+
+        .shop-address {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .shop-contact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .shop-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-call {
+            flex: 1;
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-call:hover {
+            background: #f8f9fa;
+            border-color: #d1d5db;
+        }
+
+        .btn-directions {
+            flex: 2;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-directions:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Map Container */
+        .map-container {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: contrast(1.1) saturate(1.1);
+            /* Minor tweak to make maps pop */
+        }
+
+        .map-overlay-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header bg-white" id="header" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-bottom: none;">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"
+                style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <!-- Modern SVG Logo -->
+                <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4CAF50" />
+                            <stop offset="100%" stop-color="#2E7D32" />
+                        </linearGradient>
+                        <linearGradient id="sunGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FF9800" />
+                            <stop offset="100%" stop-color="#FFC107" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="url(#sunGrad)" stroke-width="4"
+                        stroke-dasharray="140 100" stroke-linecap="round" transform="rotate(-45 50 50)" />
+                    <circle cx="80" cy="25" r="5" fill="#FFC107" />
+                    <path d="M 68 37 L 80 25" stroke="#FFC107" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 50 20 C 85 20 85 55 85 55 C 85 55 85 85 50 85 C 15 85 15 50 15 50 C 15 50 15 20 50 20 Z"
+                        fill="url(#leafGrad)" opacity="0.9" />
+                    <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="3"
+                        stroke-linejoin="round" />
+                    <circle cx="65" cy="25" r="3" fill="#FFFFFF" />
+                    <path d="M 50 60 L 35 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="35" cy="45" r="3" fill="#FFFFFF" />
+                </svg>
+                <span
+                    style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #2E7D32, #1B5E20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Smart
+                    Shetkari</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">AI Advisor <i class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="locator.html" class="nav-link active">Shops</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select">
+                    <option value="en">EN</option>
+                    <option value="mr">à¤®à¤°à¤¾à¤ à¥€</option>
+                    <option value="hi">à¤¹à¤¿à¤‚à¤¦à¥€</option>
+                </select>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ri-sun-fill"></i>
+                </button>
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Search -->
+    <section class="locator-hero">
+        <div class="container">
+            <h1>Locate Agri-Shops Near You</h1>
+            <p>Find trusted fertilizer centers, pesticide vendors, and high-quality seed suppliers instantly.</p>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Enter your city or pin code... (e.g., Pune, 411038)">
+                <button><i class="ri-search-line"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="container">
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterShops('all', this)"><i class="ri-store-2-line"></i> All
+                Shops</button>
+            <button class="filter-btn" onclick="filterShops('fertilizer', this)"><i
+                    class="ri-test-tube-line text-green"></i> Fertilizers</button>
+            <button class="filter-btn" onclick="filterShops('pesticide', this)"><i class="ri-bug-line text-red"></i>
+                Pesticides</button>
+            <button class="filter-btn" onclick="filterShops('seed', this)"><i class="ri-seedling-line text-orange"></i>
+                Seeds</button>
+        </div>
+
+        <div class="locator-layout">
+
+            <!-- Shop List -->
+            <div class="shop-list-container">
+
+                <!-- Shop 1 (Fertilizer) -->
+                <div class="shop-card fertilizer" data-category="fertilizer">
+                    <div class="shop-header">
+                        <div>
+                            <h3 class="shop-title">Kisan Krushi Kendra</h3>
+                            <span class="shop-type type-fert">Fertilizers</span>
+                        </div>
+                        <div class="shop-distance"><i class="ri-map-pin-2-fill"></i> 1.2 km</div>
+                    </div>
+                    <div class="shop-address">
+                        <i class="ri-map-pin-line" style="color: var(--primary); margin-top: 3px;"></i>
+                        <span>Shop No 4, Market Yard Road, Gultekdi, Pune 411037</span>
+                    </div>
+                    <div class="shop-contact">
+                        <i class="ri-phone-fill text-primary"></i> +91 98765 43210
+                    </div>
+                    <div class="shop-actions">
+                        <a href="tel:+919876543210" class="btn-call"><i class="ri-phone-line"></i> Call</a>
+                        <a href="https://maps.google.com" target="_blank" class="btn-directions"><i
+                                class="ri-direction-fill"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Shop 2 (Pesticide) -->
+                <div class="shop-card pesticide" data-category="pesticide">
+                    <div class="shop-header">
+                        <div>
+                            <h3 class="shop-title">Shivneri Agro Center</h3>
+                            <span class="shop-type type-pest">Pesticides</span>
+                        </div>
+                        <div class="shop-distance"><i class="ri-map-pin-2-fill"></i> 2.5 km</div>
+                    </div>
+                    <div class="shop-address">
+                        <i class="ri-map-pin-line" style="color: var(--primary); margin-top: 3px;"></i>
+                        <span>Satara-Pune Highway, Katraj Bypass, Pune 411046</span>
+                    </div>
+                    <div class="shop-contact">
+                        <i class="ri-phone-fill text-primary"></i> +91 91234 56789
+                    </div>
+                    <div class="shop-actions">
+                        <a href="tel:+919123456789" class="btn-call"><i class="ri-phone-line"></i> Call</a>
+                        <a href="https://maps.google.com" target="_blank" class="btn-directions"><i
+                                class="ri-direction-fill"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Shop 3 (Seed) -->
+                <div class="shop-card seed" data-category="seed">
+                    <div class="shop-header">
+                        <div>
+                            <h3 class="shop-title">Balaji Seed Suppliers</h3>
+                            <span class="shop-type type-seed">Seeds & Tools</span>
+                        </div>
+                        <div class="shop-distance"><i class="ri-map-pin-2-fill"></i> 3.8 km</div>
+                    </div>
+                    <div class="shop-address">
+                        <i class="ri-map-pin-line" style="color: var(--primary); margin-top: 3px;"></i>
+                        <span>Near APMC Market, Hadapsar, Pune 411028</span>
+                    </div>
+                    <div class="shop-contact">
+                        <i class="ri-phone-fill text-primary"></i> +91 99887 76655
+                    </div>
+                    <div class="shop-actions">
+                        <a href="tel:+919988776655" class="btn-call"><i class="ri-phone-line"></i> Call</a>
+                        <a href="https://maps.google.com" target="_blank" class="btn-directions"><i
+                                class="ri-direction-fill"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Shop 4 (Mix) -->
+                <div class="shop-card fertilizer" data-category="fertilizer">
+                    <div class="shop-header">
+                        <div>
+                            <h3 class="shop-title">Mahakali Farm Solutions</h3>
+                            <span class="shop-type type-fert">Fertilizers</span>
+                        </div>
+                        <div class="shop-distance"><i class="ri-map-pin-2-fill"></i> 5.1 km</div>
+                    </div>
+                    <div class="shop-address">
+                        <i class="ri-map-pin-line" style="color: var(--primary); margin-top: 3px;"></i>
+                        <span>Shop No 12, Main Road, Kothrud, Pune 411038</span>
+                    </div>
+                    <div class="shop-contact">
+                        <i class="ri-phone-fill text-primary"></i> +91 90000 11111
+                    </div>
+                    <div class="shop-actions">
+                        <a href="tel:+919000011111" class="btn-call"><i class="ri-phone-line"></i> Call</a>
+                        <a href="https://maps.google.com" target="_blank" class="btn-directions"><i
+                                class="ri-direction-fill"></i> Directions</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Google Map Integration -->
+            <div class="map-container">
+                <div class="map-overlay-badge">
+                    <span class="pulse-dot"></span> Showing 4 shops near Pune
+                </div>
+                <!-- Using an embedded Google Map iframe for the specific location -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d121081.93282246416!2d73.78440332888204!3d18.50291471717282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sagricultural%20shops%20in%20pune!5e0!3m2!1sen!2sin!4v1703649580436!5m2!1sen!2sin"
+                    class="map-iframe" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Branding -->
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo logo">
+                        <i class="ri-leaf-fill"></i> Smart Shetkari
+                    </a>
+                    <p class="footer-desc" data-i18n="footer-desc">Empowering the Indian farming community with
+                        data-driven AI insights,
+                        localized weather, and a commitment to sustainable agriculture.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-link"><i class="ri-twitter-x-fill"></i></a>
+                        <a href="#" class="social-link"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-link"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links-group">
+                    <h4 class="footer-title" data-i18n="footer-platform">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ai-advisor.html" data-i18n="nav-ai">AI Advisor</a></li>
+                        <li><a href="crops.html" data-i18n="nav-crops">Crop Guide</a></li>
+                        <li><a href="#">Weather Forecast</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="footer-links-group">
+                    <h4 class="footer-title" data-i18n="footer-support">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Helpline: 1800-123-4567</a></li>
+                        <li><a href="https://www.india.gov.in/topics/agriculture" target="_blank" rel="noopener">Govt Schemes</a></li>
+                        <li><a href="#">Krishi Vigyan Kendra</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-links-group">
+                    <h4 class="footer-title" data-i18n="footer-contact">Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="ri-map-pin-line"></i> Pune, Maharashtra</li>
+                        <li><i class="ri-mail-line"></i> support@smartshetkari.com</li>
+                        <li><i class="ri-phone-line"></i> +91 98765 43210</li>
+                        <li><a href="contact.html" style="color: var(--primary-light);"><i
+                                    class="ri-customer-service-2-line"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Shetkari. Empowering Farmers with AI.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Filter Logic -->
+    <script>
+        function filterShops(category, btnElement) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.shop-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+

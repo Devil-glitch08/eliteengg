@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Marketplace – Buy & Sell Crops | Smart Shetkari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --mp-green: #1b5e20;
+            --mp-light: #e8f5e9;
+            --mp-accent: #43a047;
+            --mp-gold: #f9a825;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* HERO */
+        .mp-hero {
+            background: linear-gradient(rgba(10, 40, 10, .62), rgba(20, 70, 20, .55)), url('assets/farm-hero.png') center/cover no-repeat;
+            padding: 110px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .mp-hero h1 {
+            color: #fff;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 12px;
+        }
+
+        .mp-hero p {
+            color: rgba(255, 255, 255, .82);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        .mp-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .15);
+            border: 1px solid rgba(255, 255, 255, .3);
+            color: #fff;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: .85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .mp-hero-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-sell {
+            background: #43a047;
+            color: #fff;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            transition: .3s;
+        }
+
+        .btn-sell:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        .btn-browse {
+            background: rgba(255, 255, 255, .15);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, .5);
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .3s;
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-browse:hover {
+            background: rgba(255, 255, 255, .25);
+        }
+
+        /* STICKY SEARCH */
+        .mp-search-bar {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .12);
+            padding: 14px 0;
+        }
+
+        .mp-search-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .mp-search-wrap {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+        }
+
+        .mp-search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .mp-search-input {
+            width: 100%;
+            padding: 11px 12px 11px 38px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: .95rem;
+            font-family: inherit;
+            outline: none;
+            transition: .3s;
+        }
+
+        .mp-search-input:focus {
+            border-color: var(--mp-accent);
+        }
+
+        .mp-filter-select {
+            padding: 11px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .9rem;
+            outline: none;
+            cursor: pointer;
+            background: #fafafa;
+            transition: .3s;
+            min-width: 140px;
+        }
+
+        .mp-filter-select:focus {
+            border-color: var(--mp-accent);
+        }
+
+        .btn-post-mini {
+            background: var(--mp-green);
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: .3s;
+        }
+
+        .btn-post-mini:hover {
+            background: #1a4a1a;
+        }
+
+        /* STATS BAR */
+        .mp-stats {
+            background: var(--mp-light);
+            padding: 16px 0;
+            border-bottom: 1px solid #c8e6c9;
+        }
+
+        .mp-stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mp-stat {
+            text-align: center;
+        }
+
+        .mp-stat-num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--mp-green);
+        }
+
+        .mp-stat-label {
+            font-size: .78rem;
+            color: #666;
+        }
+
+        /* CONTAINER */
+        .mp-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .mp-section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mp-count {
+            font-size: .85rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        /* LISTINGS GRID */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        /* CROP CARD */
+        .crop-card-mp {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 3px 16px rgba(0, 0, 0, .09);
+            border: 1px solid #f0f0f0;
+            transition: .35s cubic-bezier(.4, 0, .2, 1);
+            position: relative;
+        }
+
+        .crop-card-mp:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .16);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #e8f5e9;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .crop-card-mp:hover .card-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        .card-grade {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: .72rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .grade-a {
+            background: #2e7d32;
+        }
+
+        .grade-b {
+            background: #f57f17;
+        }
+
+        .grade-c {
+            background: #c62828;
+        }
+
+        .card-fav {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, .92);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: .3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        }
+
+        .card-fav:hover {
+            transform: scale(1.15);
+        }
+
+        .card-fav.active {
+            color: #e53935;
+        }
+
+        .card-sold-badge {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        .card-crop-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .card-category {
+            font-size: .78rem;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .card-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cd-label {
+            font-size: .7rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .cd-value {
+            font-size: .92rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .card-price-row {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-main {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #2e7d32;
+        }
+
+        .price-total {
+            font-size: .8rem;
+            color: #666;
+        }
+
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .82rem;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .card-location i {
+            color: var(--mp-accent);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-contact {
+            flex: 1;
+            background: linear-gradient(135deg, #1b5e20, #43a047);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .875rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: .3s;
+        }
+
+        .btn-contact:hover {
+            opacity: .9;
+        }
+
+        .btn-details {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e0e0e0;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            transition: .3s;
+            flex-shrink: 0;
+        }
+
+        .btn-details:hover {
+            border-color: var(--mp-accent);
+            color: var(--mp-accent);
+        }
+
+        .card-meta-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .meta-btn {
+            flex: 1;
+            background: none;
+            border: 1px solid #eee;
+            padding: 6px;
+            border-radius: 8px;
+            font-size: .75rem;
+            color: #888;
+            cursor: pointer;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .meta-btn:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .meta-btn.danger:hover {
+            background: #ffebee;
+            color: #c62828;
+            border-color: #ffcdd2;
+        }
+
+        /* SELLER RATING */
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #f9a825;
+            font-size: .85rem;
+        }
+
+        .rating-count {
+            font-size: .75rem;
+            color: #aaa;
+        }
+
+        /* EMPTY STATE */
+        .mp-empty {
+            text-align: center;
+            padding: 80px 20px;
+            color: #aaa;
+        }
+
+        .mp-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .mp-empty h3 {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        /* CONTACT MODAL */
+        .mp-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .mp-overlay.open {
+            display: flex;
+        }
+
+        .mp-modal {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 640px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: mpIn .3s ease;
+        }
+
+        @keyframes mpIn {
+            from {
+                opacity: 0;
+                transform: scale(.95) translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .mp-modal-header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 24px 24px 0 0;
+            z-index: 1;
+        }
+
+        .mp-modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .mp-modal-close {
+            width: 36px;
+            height: 36px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mp-modal-close:hover {
+            background: #ffebee;
+            color: #e53935;
+        }
+
+        .mp-modal-body {
+            padding: 24px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-full {
+            grid-column: 1/-1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: .85rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-label span {
+            color: #e53935;
+        }
+
+        .form-control {
+            padding: 11px 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .95rem;
+            outline: none;
+            transition: .3s;
+            background: #fafafa;
+        }
+
+        .form-control:focus {
+            border-color: var(--mp-accent);
+            background: #fff;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-hint {
+            font-size: .75rem;
+            color: #aaa;
+        }
+
+        .auto-calculate {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calc-label {
+            font-size: .82rem;
+            color: #666;
+        }
+
+        .calc-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .img-upload-area {
+            border: 2px dashed #c8e6c9;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: .3s;
+            background: #f9fafb;
+        }
+
+        .img-upload-area:hover {
+            border-color: var(--mp-accent);
+            background: #e8f5e9;
+        }
+
+        .img-upload-area i {
+            font-size: 2rem;
+            color: #81c784;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .img-preview-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .img-preview-item {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+        }
+
+        .mp-submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1b5e20, #43a047);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .mp-submit-btn:hover {
+            opacity: .9;
+            transform: translateY(-1px);
+        }
+
+        /* DETAIL MODAL */
+        .detail-header-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .detail-contact-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .btn-call {
+            background: #1565c0;
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .3s;
+        }
+
+        .btn-call:hover {
+            opacity: .9;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .3s;
+        }
+
+        .btn-wa:hover {
+            opacity: .9;
+        }
+
+        .contact-hidden {
+            background: #f5f5f5;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            grid-column: 1/-1;
+            color: #555;
+            transition: .3s;
+        }
+
+        .contact-hidden:hover {
+            background: #e0e0e0;
+        }
+
+        .detail-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .detail-info-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 14px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .dic-label {
+            font-size: .72rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 4px;
+        }
+
+        .dic-value {
+            font-size: .95rem;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .star-rate-row {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ddd;
+            transition: .2s;
+        }
+
+        .star-btn:hover,
+        .star-btn.lit {
+            color: #f9a825;
+        }
+
+        .detail-actions-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .btn-share-d {
+            flex: 1;
+            background: #f5f5f5;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: .3s;
+        }
+
+        .btn-share-d:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-report-d {
+            flex: 1;
+            background: #fff3e0;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .875rem;
+            color: #e65100;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: .3s;
+        }
+
+        .btn-report-d:hover {
+            background: #ffe0b2;
+        }
+
+        /* TOAST */
+        .mp-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1b5e20;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: .9rem;
+            font-weight: 600;
+            z-index: 9999;
+            transform: translateY(80px) scale(.9);
+            opacity: 0;
+            transition: .35s cubic-bezier(.4, 0, .2, 1);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mp-toast.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* NO RESULTS */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1/-1;
+        }
+
+        .no-results-icon {
+            font-size: 3.5rem;
+            margin-bottom: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .detail-contact-btns {
+                grid-template-columns: 1fr;
+            }
+
+            .mp-search-inner {
+                gap: 8px;
+            }
+
+            .mp-filter-select {
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="header bg-white" id="header" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-bottom: none;">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"
+                style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <!-- Modern SVG Logo -->
+                <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4CAF50" />
+                            <stop offset="100%" stop-color="#2E7D32" />
+                        </linearGradient>
+                        <linearGradient id="sunGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FF9800" />
+                            <stop offset="100%" stop-color="#FFC107" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Golden Sun Arc -->
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="url(#sunGrad)" stroke-width="4"
+                        stroke-dasharray="140 100" stroke-linecap="round" transform="rotate(-45 50 50)" />
+                    <!-- Digital Circuit Node (Tech) -->
+                    <circle cx="80" cy="25" r="5" fill="#FFC107" />
+                    <path d="M 68 37 L 80 25" stroke="#FFC107" stroke-width="3" stroke-linecap="round" />
+                    <!-- Green Leaf Center -->
+                    <path d="M 50 20 C 85 20 85 55 85 55 C 85 55 85 85 50 85 C 15 85 15 50 15 50 C 15 50 15 20 50 20 Z"
+                        fill="url(#leafGrad)" opacity="0.9" />
+                    <!-- Leaf Vein (Circuit board trace style) -->
+                    <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="3"
+                        stroke-linejoin="round" />
+                    <circle cx="65" cy="25" r="3" fill="#FFFFFF" />
+                    <path d="M 50 60 L 35 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="35" cy="45" r="3" fill="#FFFFFF" />
+                </svg>
+                <span
+                    style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #2E7D32, #1B5E20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Smart
+                    Shetkari</span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#home" class="nav-link active" data-i18n="nav-home">Home</a></li>
+                    <li class="nav-item"><a href="#features" class="nav-link" data-i18n="nav-features">Features</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-i18n="nav-ai">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit
+                                    Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                            <li><a href="calendar.html" class="dropdown-item"><i class="ri-calendar-event-line"></i>
+                                    Smart Crop
+                                    Calendar</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                            <li><a href="diary.html" class="dropdown-item"><i class="ri-book-3-line"></i> Farmer Smart
+                                    Diary</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="marketplace.html" class="nav-link"
+                            data-i18n="nav-market">Marketplace</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close">
+                    <i class="ri-close-line"></i>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select">
+                    <option value="en">EN</option>
+                    <option value="mr">मराठी</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ri-sun-fill"></i>
+                </button>
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="mp-hero">
+        <div class="container">
+            <div class="mp-badge"><i class="ri-store-2-line"></i> Agri Marketplace Beta</div>
+            <h1>🌾 Buy & Sell Crops Directly</h1>
+            <p>Connect farmers to buyers. No middlemen. Better prices. Fresh produce straight from the farm.</p>
+            <div class="mp-hero-btns">
+                <button class="btn-sell" onclick="openListingModal()"><i class="ri-add-circle-line"></i> List My
+                    Crop</button>
+                <button class="btn-browse"
+                    onclick="document.getElementById('listings-section').scrollIntoView({behavior:'smooth'})"><i
+                        class="ri-search-line"></i> Browse Listings</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY SEARCH -->
+    <div class="mp-search-bar" id="mp-search-bar">
+        <div class="mp-search-inner">
+            <div class="mp-search-wrap">
+                <i class="ri-search-line"></i>
+                <input type="text" class="mp-search-input" id="mp-search"
+                    placeholder="Search crops (Wheat, Tomato, Rice...)">
+            </div>
+            <select class="mp-filter-select" id="f-category">
+                <option value="">All Categories</option>
+                <option>Grains</option>
+                <option>Vegetables</option>
+                <option>Fruits</option>
+                <option>Pulses</option>
+                <option>Oilseeds</option>
+                <option>Spices</option>
+            </select>
+            <select class="mp-filter-select" id="f-sort">
+                <option value="latest">Latest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+            <button class="btn-post-mini" onclick="openListingModal()"><i class="ri-add-line"></i> Sell Crop</button>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="mp-stats">
+        <div class="mp-stats-inner">
+            <div class="mp-stat">
+                <div class="mp-stat-num" id="stat-listings">0</div>
+                <div class="mp-stat-label">Active Listings</div>
+            </div>
+            <div class="mp-stat">
+                <div class="mp-stat-num" id="stat-crops">9+</div>
+                <div class="mp-stat-label">Crop Types</div>
+            </div>
+            <div class="mp-stat">
+                <div class="mp-stat-num">Free</div>
+                <div class="mp-stat-label">No Commission</div>
+            </div>
+            <div class="mp-stat">
+                <div class="mp-stat-num">24/7</div>
+                <div class="mp-stat-label">Available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LISTINGS -->
+    <div class="mp-container" id="listings-section">
+        <div class="mp-section-title">🛒 Available Crop Listings <span class="mp-count" id="count-label"></span></div>
+        <div class="listings-grid" id="listings-grid">
+            <!-- JS rendered -->
+        </div>
+    </div>
+
+    <!-- LISTING FORM MODAL -->
+    <div class="mp-overlay" id="listingModal">
+        <div class="mp-modal">
+            <div class="mp-modal-header">
+                <h2>📋 List Your Crop for Sale</h2>
+                <button class="mp-modal-close" onclick="closeModal('listingModal')"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="mp-modal-body">
+                <form id="listingForm" onsubmit="submitListing(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Crop Name <span>*</span></label>
+                            <select class="form-control" id="f-crop" onchange="cropSelected(this)" required>
+                                <option value="">Select Crop</option>
+                                <option>Wheat</option>
+                                <option>Rice</option>
+                                <option>Maize</option>
+                                <option>Soybean</option>
+                                <option>Cotton</option>
+                                <option>Sugarcane</option>
+                                <option>Tomato</option>
+                                <option>Onion</option>
+                                <option>Potato</option>
+                                <option>Chickpea</option>
+                                <option>Mustard</option>
+                                <option>Groundnut</option>
+                                <option>Jowar</option>
+                                <option>Bajra</option>
+                                <option>Sunflower</option>
+                                <option>Watermelon</option>
+                                <option>Cucumber</option>
+                                <option>Peas</option>
+                                <option>Barley</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="custom-crop-wrap" style="display:none;">
+                            <label class="form-label">Custom Crop Name <span>*</span></label>
+                            <input type="text" class="form-control" id="f-custom-crop" placeholder="Enter crop name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category <span>*</span></label>
+                            <select class="form-control" id="f-cat" required>
+                                <option value="">Select</option>
+                                <option>Grains</option>
+                                <option>Vegetables</option>
+                                <option>Fruits</option>
+                                <option>Pulses</option>
+                                <option>Oilseeds</option>
+                                <option>Spices</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quantity <span>*</span></label>
+                            <input type="number" class="form-control" id="f-qty" min="1" placeholder="e.g. 500" required
+                                oninput="calcTotal()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Unit</label>
+                            <select class="form-control" id="f-unit" onchange="calcTotal()">
+                                <option>kg</option>
+                                <option>quintal</option>
+                                <option>ton</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Price per kg (₹) <span>*</span></label>
+                            <input type="number" class="form-control" id="f-price" min="1" placeholder="e.g. 25"
+                                required oninput="calcTotal()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quality Grade <span>*</span></label>
+                            <select class="form-control" id="f-grade" required>
+                                <option value="A">A – Premium</option>
+                                <option value="B">B – Standard</option>
+                                <option value="C">C – Economy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Harvest Date</label>
+                            <input type="date" class="form-control" id="f-date">
+                        </div>
+                        <div class="form-group form-full">
+                            <div class="auto-calculate">
+                                <div>
+                                    <div class="calc-label">Estimated Total Value</div>
+                                </div>
+                                <div class="calc-value" id="calc-total">₹ 0</div>
+                            </div>
+                        </div>
+                        <div class="form-group form-full">
+                            <label class="form-label">Location <span>*</span></label>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                <input type="text" class="form-control" id="f-location"
+                                    placeholder="Village, Taluka, District" required style="flex:1;">
+                                <button type="button" onclick="detectLocation()"
+                                    style="padding:11px 14px;border:2px solid var(--mp-accent);background:#e8f5e9;border-radius:10px;cursor:pointer;color:var(--mp-accent);font-size:.9rem;white-space:nowrap;transition:.3s;"
+                                    title="Detect GPS Location"><i class="ri-map-pin-line"></i> GPS</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Contact Number <span>*</span></label>
+                            <input type="tel" class="form-control" id="f-phone" placeholder="10-digit mobile number"
+                                pattern="[6-9][0-9]{9}" required>
+                            <span class="form-hint">Will be hidden until buyer requests contact</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Contact</label>
+                            <select class="form-control" id="f-contact-pref">
+                                <option>WhatsApp</option>
+                                <option>Call</option>
+                                <option>Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-full">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="f-desc"
+                                placeholder="Quality details, irrigation method, storage condition, special notes..."></textarea>
+                        </div>
+                        <div class="form-group form-full">
+                            <label class="form-label">Crop Images (up to 3)</label>
+                            <div class="img-upload-area" onclick="document.getElementById('f-images').click()">
+                                <i class="ri-image-add-line"></i>
+                                <div style="font-size:.9rem;color:#666;">Click to upload crop photos</div>
+                                <div style="font-size:.75rem;color:#aaa;margin-top:4px;">JPG, PNG – Max 2MB each</div>
+                            </div>
+                            <input type="file" id="f-images" multiple accept="image/*" style="display:none"
+                                onchange="previewImages(this)">
+                            <div class="img-preview-row" id="img-preview"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="mp-submit-btn"><i class="ri-send-plane-line"></i> Submit Listing for
+                        Approval</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div class="mp-overlay" id="detailModal">
+        <div class="mp-modal">
+            <div class="mp-modal-header">
+                <h2 id="dm-title">Crop Details</h2>
+                <button class="mp-modal-close" onclick="closeModal('detailModal')"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="mp-modal-body" id="dm-body"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="mp-toast" id="mp-toast"><i class="ri-checkbox-circle-line"></i><span id="toast-msg"></span></div>
+
+    <footer style="background:#1a1a1a;color:#ccc;text-align:center;padding:30px 20px;">
+        <p>© 2026 Elite Engineers. Smart Shetkari – Agri Marketplace</p>
+        <p style="font-size:.82rem;margin-top:6px;color:#888;">Listings are user-generated. Smart Shetkari is not
+            responsible for transactions.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ========== AGRI MARKETPLACE JS ==========
+        const SESSION_ID = 'sess_' + Math.random().toString(36).substr(2, 9);
+        let listings = JSON.parse(localStorage.getItem('agri_listings') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('agri_favs') || '[]');
+        let ratings = JSON.parse(localStorage.getItem('agri_ratings') || '{}');
+
+        // DEMO listings pre-loaded if empty
+        const DEMO = [
+            { id: 'demo1', crop: 'Wheat', category: 'Grains', qty: 500, unit: 'kg', price: 22, grade: 'A', location: 'Nashik, Maharashtra', phone: '9876543210', desc: 'Fresh Lokwan wheat, well-stored. 12% moisture.', date: '2026-02-28', img: 'assets/crops/wheat.png', owner: 'demo', sold: false, rating: 4.5, ratingCount: 12, approved: true, posted: Date.now() - 86400000 * 2 },
+            { id: 'demo2', crop: 'Tomato', category: 'Vegetables', qty: 200, unit: 'kg', price: 18, grade: 'A', location: 'Pune, Maharashtra', phone: '9845678901', desc: 'Cherry tomatoes, organic farming.', date: '2026-03-01', img: 'assets/crops/tomato.png', owner: 'demo', sold: false, rating: 4.2, ratingCount: 8, approved: true, posted: Date.now() - 86400000 },
+            { id: 'demo3', crop: 'Soybean', category: 'Oilseeds', qty: 50, unit: 'quintal', price: 42, grade: 'B', location: 'Nagpur, Maharashtra', phone: '9765432109', desc: 'Kharif soybean, cleaned and graded.', date: '2026-02-20', img: 'assets/crops/soybean.png', owner: 'demo', sold: false, rating: 3.8, ratingCount: 5, approved: true, posted: Date.now() - 86400000 * 5 },
+            { id: 'demo4', crop: 'Sugarcane', category: 'Grains', qty: 10, unit: 'ton', price: 3.2, grade: 'A', location: 'Kolhapur, Maharashtra', phone: '9654321098', desc: 'Co-86032 variety. Ready for crushing mill.', date: '2026-03-02', img: 'assets/crops/sugarcane.png', owner: 'demo', sold: false, rating: 4.7, ratingCount: 20, approved: true, posted: Date.now() - 3600000 * 3 },
+            { id: 'demo5', crop: 'Cotton', category: 'Oilseeds', qty: 80, unit: 'quintal', price: 65, grade: 'A', location: 'Aurangabad, Maharashtra', phone: '9543210987', desc: 'Bt cotton, 4-pick, long staple fiber.', date: '2026-02-15', img: 'assets/crops/cotton.png', owner: 'demo', sold: false, rating: 4.0, ratingCount: 9, approved: true, posted: Date.now() - 86400000 * 7 },
+            { id: 'demo6', crop: 'Chickpea', category: 'Pulses', qty: 30, unit: 'quintal', price: 68, grade: 'B', location: 'Latur, Maharashtra', phone: '9432109876', desc: 'Vijay variety chickpea, good size, low damage.', date: '2026-02-18', img: 'assets/crops/chickpea.png', owner: 'demo', sold: true, rating: 3.5, ratingCount: 4, approved: true, posted: Date.now() - 86400000 * 10 },
+        ];
+
+        if (listings.length === 0) { listings = DEMO; saveListings(); }
+
+        function saveListings() { localStorage.setItem('agri_listings', JSON.stringify(listings)); }
+        function saveFavs() { localStorage.setItem('agri_favs', JSON.stringify(favorites)); }
+        function saveRatings() { localStorage.setItem('agri_ratings', JSON.stringify(ratings)); }
+
+        // ---- RENDER ----
+        function renderListings() {
+            const grid = document.getElementById('listings-grid');
+            const q = document.getElementById('mp-search').value.toLowerCase();
+            const cat = document.getElementById('f-category').value;
+            const sort = document.getElementById('f-sort').value;
+
+            let data = listings.filter(l => l.approved && !l.hidden);
+            if (q) data = data.filter(l => l.crop.toLowerCase().includes(q) || l.location.toLowerCase().includes(q));
+            if (cat) data = data.filter(l => l.category === cat);
+            if (sort === 'price-low') data.sort((a, b) => a.price - b.price);
+            else if (sort === 'price-high') data.sort((a, b) => b.price - a.price);
+            else data.sort((a, b) => b.posted - a.posted);
+
+            document.getElementById('stat-listings').textContent = listings.filter(l => l.approved && !l.sold && !l.hidden).length;
+            document.getElementById('count-label').textContent = `(${data.length} listings)`;
+
+            if (data.length === 0) {
+                grid.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><h3>No listings found</h3><p style="color:#aaa">Try different keywords or filters</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = data.map(l => {
+                const isFav = favorites.includes(l.id);
+                const isOwner = l.owner === SESSION_ID;
+                const totalKg = l.unit === 'quintal' ? l.qty * 100 : l.unit === 'ton' ? l.qty * 1000 : l.qty;
+                const total = (totalKg * l.price).toLocaleString('en-IN');
+                const stars = renderStars(l.rating || 0);
+                const rCount = l.ratingCount || 0;
+                return `<div class="crop-card-mp" id="card-${l.id}">
+      <div class="card-img-wrap">
+        <img src="${l.img || 'assets/farm-hero.png'}" alt="${l.crop}" onerror="this.src='assets/farm-hero.png'" loading="lazy">
+        <span class="card-grade grade-${l.grade.toLowerCase()}">${l.grade} Grade</span>
+        <button class="card-fav${isFav ? ' active' : ''}" onclick="toggleFav('${l.id}',this)" title="${isFav ? 'Remove' : 'Save'} favourite">❤️</button>
+        ${l.sold ? '<div class="card-sold-badge">SOLD</div>' : ''}
+      </div>
+      <div class="card-body">
+        <div class="seller-rating"><span class="stars">${stars}</span><span class="rating-count">(${rCount})</span></div>
+        <div class="card-crop-name">${l.crop}</div>
+        <div class="card-category">${l.category} · ${timeAgo(l.posted)}</div>
+        <div class="card-details">
+          <div class="card-detail"><span class="cd-label">Quantity</span><span class="cd-value">${l.qty} ${l.unit}</span></div>
+          <div class="card-detail"><span class="cd-label">Harvest</span><span class="cd-value">${l.date || '–'}</span></div>
+        </div>
+        <div class="card-price-row">
+          <div><div class="price-main">₹${l.price}/kg</div></div>
+          <div class="price-total">Total ~₹${total}</div>
+        </div>
+        <div class="card-location"><i class="ri-map-pin-2-line"></i>${l.location}</div>
+        <div class="card-actions">
+          <button class="btn-contact" onclick="openDetail('${l.id}')"><i class="ri-phone-line"></i> Contact Seller</button>
+          <button class="btn-details" onclick="openDetail('${l.id}')" title="View Details"><i class="ri-eye-line"></i></button>
+        </div>
+        <div class="card-meta-actions">
+          <button class="meta-btn" onclick="shareL('${l.id}')"><i class="ri-share-line"></i> Share</button>
+          ${isOwner && !l.sold ? `<button class="meta-btn" onclick="markSold('${l.id}')"><i class="ri-checkbox-circle-line"></i> Sold</button>` : ''}
+          ${isOwner ? `<button class="meta-btn danger" onclick="deleteL('${l.id}')"><i class="ri-delete-bin-line"></i> Delete</button>` : ''}
+          ${!isOwner ? `<button class="meta-btn danger" onclick="reportL('${l.id}')"><i class="ri-flag-line"></i> Report</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+            }).join('');
+        }
+
+        function renderStars(r) {
+            let s = ''; for (let i = 1; i <= 5; i++) s += i <= Math.round(r) ? '★' : '☆'; return s;
+        }
+        function timeAgo(ts) {
+            const d = Date.now() - ts, h = Math.floor(d / 3600000);
+            if (h < 1) return 'Just now';
+            if (h < 24) return h + 'h ago';
+            return Math.floor(h / 24) + 'd ago';
+        }
+
+        // ---- FAV ----
+        function toggleFav(id, btn) {
+            if (favorites.includes(id)) { favorites = favorites.filter(f => f !== id); btn.classList.remove('active'); toast('Removed from favourites'); }
+            else { favorites.push(id); btn.classList.add('active'); toast('💚 Saved to favourites'); }
+            saveFavs();
+        }
+
+        // ---- OPEN DETAIL ----
+        function openDetail(id) {
+            const l = listings.find(x => x.id === id); if (!l) return;
+            document.getElementById('dm-title').textContent = l.crop + ' – ' + l.category;
+            const totalKg = l.unit === 'quintal' ? l.qty * 100 : l.unit === 'ton' ? l.qty * 1000 : l.qty;
+            const total = (totalKg * l.price).toLocaleString('en-IN');
+            document.getElementById('dm-body').innerHTML = `
+    <img src="${l.img || 'assets/farm-hero.png'}" class="detail-header-img" onerror="this.src='assets/farm-hero.png'" alt="${l.crop}">
+    <div style="padding:0 4px">
+      <div class="seller-rating" style="margin:14px 0 6px"><span class="stars" style="font-size:1.1rem">${renderStars(l.rating || 0)}</span><span class="rating-count">(${l.ratingCount || 0} ratings)</span></div>
+      <div class="detail-info-grid">
+        <div class="detail-info-card"><div class="dic-label">Crop</div><div class="dic-value">${l.crop}</div></div>
+        <div class="detail-info-card"><div class="dic-label">Grade</div><div class="dic-value">${l.grade} Grade</div></div>
+        <div class="detail-info-card"><div class="dic-label">Quantity</div><div class="dic-value">${l.qty} ${l.unit}</div></div>
+        <div class="detail-info-card"><div class="dic-label">Price/kg</div><div class="dic-value">₹${l.price}</div></div>
+        <div class="detail-info-card"><div class="dic-label">Total Value</div><div class="dic-value">₹${total}</div></div>
+        <div class="detail-info-card"><div class="dic-label">Harvest Date</div><div class="dic-value">${l.date || 'N/A'}</div></div>
+        <div class="detail-info-card" style="grid-column:1/-1"><div class="dic-label">Location</div><div class="dic-value">📍 ${l.location}</div></div>
+      </div>
+      ${l.desc ? `<div style="background:#f9fafb;border-radius:12px;padding:14px;margin-bottom:16px;font-size:.9rem;color:#444;"><strong>Description:</strong> ${l.desc}</div>` : ''}
+      <div class="detail-contact-btns" id="contact-btns-${id}">
+        <button class="contact-hidden" onclick="revealContact('${id}','${l.phone}','${l.crop}')"><i class="ri-lock-line"></i> Click to Reveal Contact Number</button>
+      </div>
+      <div style="margin-top:20px;text-align:center;">
+        <div style="font-size:.9rem;font-weight:600;color:#555;margin-bottom:10px;">Rate this seller:</div>
+        <div class="star-rate-row">${[1, 2, 3, 4, 5].map(n => `<button class="star-btn" onclick="rateSeller('${id}',${n})" id="star-${id}-${n}">★</button>`).join('')}</div>
+      </div>
+      <div class="detail-actions-row">
+        <button class="btn-share-d" onclick="shareL('${id}')"><i class="ri-share-line"></i> Share</button>
+        <button class="btn-report-d" onclick="reportL('${id}')"><i class="ri-flag-line"></i> Report</button>
+      </div>
+    </div>`;
+            openModal('detailModal');
+        }
+
+        function revealContact(id, phone, crop) {
+            const wrap = document.getElementById('contact-btns-' + id);
+            wrap.innerHTML = `
+    <a href="tel:+91${phone}" class="btn-call"><i class="ri-phone-line"></i> Call: +91-${phone}</a>
+    <a href="https://wa.me/91${phone}?text=Hi, I'm interested in your ${encodeURIComponent(crop)} listing on Smart Shetkari Marketplace." target="_blank" class="btn-wa"><i class="ri-whatsapp-line"></i> WhatsApp</a>`;
+            toast('📞 Contact revealed');
+        }
+
+        function rateSeller(id, n) {
+            const l = listings.find(x => x.id === id); if (!l) return;
+            const old = l.ratingCount || 0, oldR = l.rating || 0;
+            l.rating = Math.round(((oldR * old) + n) / (old + 1) * 10) / 10;
+            l.ratingCount = old + 1;
+            saveListings();
+            for (let i = 1; i <= 5; i++) document.getElementById(`star-${id}-${i}`).classList.toggle('lit', i <= n);
+            toast('⭐ Thanks for your rating!');
+        }
+
+        // ---- LISTING FORM ----
+        function openListingModal() { document.getElementById('img-preview').innerHTML = ''; document.getElementById('listingForm').reset(); document.getElementById('custom-crop-wrap').style.display = 'none'; document.getElementById('calc-total').textContent = '₹ 0'; openModal('listingModal'); }
+        function cropSelected(sel) { document.getElementById('custom-crop-wrap').style.display = sel.value === 'Other' ? 'flex' : 'none'; }
+        function calcTotal() {
+            const qty = parseFloat(document.getElementById('f-qty').value) || 0;
+            const price = parseFloat(document.getElementById('f-price').value) || 0;
+            const unit = document.getElementById('f-unit').value;
+            const mult = unit === 'quintal' ? 100 : unit === 'ton' ? 1000 : 1;
+            const total = (qty * mult * price).toLocaleString('en-IN');
+            document.getElementById('calc-total').textContent = '₹ ' + total;
+        }
+        function previewImages(input) {
+            const row = document.getElementById('img-preview'); row.innerHTML = '';
+            Array.from(input.files).slice(0, 3).forEach(f => {
+                const r = new FileReader(); r.onload = e => { const img = document.createElement('img'); img.src = e.target.result; img.className = 'img-preview-item'; row.appendChild(img); }; r.readAsDataURL(f);
+            });
+        }
+        function detectLocation() {
+            if (!navigator.geolocation) { toast('❌ GPS not supported', '#c62828'); return; }
+            navigator.geolocation.getCurrentPosition(pos => {
+                fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`)
+                    .then(r => r.json()).then(d => {
+                        const loc = [d.address.village || d.address.town || d.address.city, d.address.county || d.address.state_district, d.address.state].filter(Boolean).join(', ');
+                        document.getElementById('f-location').value = loc; toast('📍 Location detected!');
+                    });
+            }, () => toast('❌ GPS access denied', '#c62828'));
+        }
+
+        function submitListing(e) {
+            e.preventDefault();
+            const cropSel = document.getElementById('f-crop').value;
+            const crop = cropSel === 'Other' ? document.getElementById('f-custom-crop').value : cropSel;
+            if (!crop) { toast('❌ Please enter crop name', '#c62828'); return; }
+            const phone = document.getElementById('f-phone').value;
+            if (!/^[6-9][0-9]{9}$/.test(phone)) { toast('❌ Invalid phone number', '#c62828'); return; }
+
+            const listing = {
+                id: 'l_' + Date.now(), crop, category: document.getElementById('f-cat').value,
+                qty: parseFloat(document.getElementById('f-qty').value), unit: document.getElementById('f-unit').value,
+                price: parseFloat(document.getElementById('f-price').value), grade: document.getElementById('f-grade').value,
+                location: document.getElementById('f-location').value, phone,
+                desc: document.getElementById('f-desc').value, date: document.getElementById('f-date').value,
+                img: getCropImg(crop), owner: SESSION_ID, sold: false, rating: 0, ratingCount: 0,
+                approved: true, posted: Date.now(), hidden: false
+            };
+            listings.unshift(listing); saveListings(); closeModal('listingModal'); renderListings();
+            toast('✅ Listing published successfully!');
+        }
+
+        function getCropImg(crop) {
+            const map = { 'wheat': 'wheat', 'rice': 'rice', 'tomato': 'tomato', 'cotton': 'cotton', 'soybean': 'soybean', 'sugarcane': 'sugarcane', 'maize': 'maize', 'chickpea': 'chickpea', 'mustard': 'mustard', 'groundnut': 'groundnut', 'jowar': 'jowar', 'bajra': 'bajra', 'sunflower': 'sunflower', 'watermelon': 'watermelon', 'barley': 'barley', 'peas': 'peas' };
+            const k = crop.toLowerCase();
+            for (const key in map) if (k.includes(key)) return `assets/crops/${map[key]}.png`;
+            return 'assets/farm-hero.png';
+        }
+
+        function markSold(id) { const l = listings.find(x => x.id === id); if (l) { l.sold = true; saveListings(); renderListings(); toast('✅ Marked as Sold!'); } }
+        function deleteL(id) { if (confirm('Delete this listing?')) { listings = listings.filter(x => x.id !== id); saveListings(); renderListings(); toast('🗑️ Listing deleted'); } }
+        function shareL(id) { const url = window.location.href.split('?')[0] + '?listing=' + id; navigator.clipboard.writeText(url).then(() => toast('🔗 Link copied!')).catch(() => toast('🔗 Share: ' + url)); }
+        function reportL(id) { toast('🚨 Listing reported. Thank you!'); }
+
+        // ---- MODAL HELPERS ----
+        function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+        document.querySelectorAll('.mp-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.mp-overlay.open').forEach(o => closeModal(o.id)); });
+
+        // ---- TOAST ----
+        function toast(msg, bg = '#1b5e20') {
+            const t = document.getElementById('mp-toast'); t.style.background = bg;
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ---- INIT ----
+        document.getElementById('mp-search').addEventListener('input', renderListings);
+        document.getElementById('f-category').addEventListener('change', renderListings);
+        document.getElementById('f-sort').addEventListener('change', renderListings);
+        renderListings();
+    </script>
+</body>
+
+</html>

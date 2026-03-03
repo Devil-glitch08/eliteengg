@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muskmelon Intelligence - Smart Shetkari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-hero {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 40px;
+            background: linear-gradient(135deg, #F57F17, #FFEE58)
+        }
+
+        .detail-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(40, 25, 0, .88) 0%, rgba(100, 80, 5, .35) 100%)
+        }
+
+        .detail-title {
+            color: white;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 10px
+        }
+
+        .detail-tag {
+            display: inline-block;
+            background: #F9A825;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: .875rem;
+            margin-bottom: 20px
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10
+        }
+
+        .data-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color)
+        }
+
+        .data-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px
+        }
+
+        .data-icon {
+            width: 48px;
+            height: 48px;
+            background: #FFFDE7;
+            color: #F9A825;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem
+        }
+
+        .data-card-title {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin: 0
+        }
+
+        .data-list {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+        .data-list li {
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px
+        }
+
+        .data-list li:last-child {
+            margin-bottom: 0
+        }
+
+        .data-list i {
+            color: #F9A825;
+            margin-top: 2px
+        }
+
+        .yield-banner {
+            background: linear-gradient(135deg, #F57F17, #F9A825);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+            box-shadow: var(--shadow-lg)
+        }
+
+        .yield-banner h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 15px
+        }
+
+        .yield-number {
+            font-size: 4rem;
+            font-family: var(--font-heading);
+            color: #FFF9C4;
+            line-height: 1;
+            margin-bottom: 10px;
+            display: block
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: var(--transition)
+        }
+
+        .back-link:hover {
+            color: #FFF9C4;
+            transform: translateX(-5px)
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <header class="header bg-white" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"><i class="ri-plant-fill text-primary"></i> Smart Shetkari</a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link active dropdown-toggle">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item active"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="index.html#market" class="nav-link">Market</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+    <section class="detail-hero">
+        <div class="detail-overlay"></div>
+        <div class="container hero-content">
+            <a href="crops.html" class="back-link"><i class="ri-arrow-left-line"></i> Back to Directory</a>
+            <div>
+                <span class="detail-tag">â˜€ï¸ Zaid Crop</span>
+                <h1 class="detail-title">ðŸˆ Muskmelon (Kharbooj)</h1>
+                <p style="color:rgba(255,255,255,.82);max-width:600px;font-size:1.125rem;">A high-value summer fruit
+                    with sweet aroma â€” grown along riverbanks and in Marathwada region for peak summer rewards.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-globe-line"></i></div>
+                        <h3 class="data-card-title">Optimal Environment</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i><strong>Season:</strong> Zaid â€” Sown Februaryâ€“March, harvested
+                            Mayâ€“June. 75â€“90 days.</li>
+                        <li><i class="ri-check-line"></i><strong>Temperature:</strong> 25Â°C â€“ 38Â°C. Extreme heat
+                            intensifies fruit sweetness.</li>
+                        <li><i class="ri-check-line"></i><strong>Dry Weather:</strong> Hot and dry weather at ripening
+                            is critical for sugar accumulation.</li>
+                        <li><i class="ri-check-line"></i><strong>Irrigation:</strong> Stop irrigation 1â€“2 weeks before
+                            harvest to maximize sugar content.</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-landscape-line"></i></div>
+                        <h3 class="data-card-title">Soil Requirements</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i><strong>Ideal Soil:</strong> Sandy loam to loamy soils;
+                            riverbank soils with good drainage.</li>
+                        <li><i class="ri-check-line"></i><strong>pH Level:</strong> 6.0 â€“ 7.0. Saline soils reduce
+                            sweetness and fruit weight.</li>
+                        <li><i class="ri-check-line"></i><strong>Riverbed:</strong> Traditionally grown in sandy
+                            riverbeds â€” natural drainage and warmth.</li>
+                        <li><i class="ri-check-line"></i><strong>Preparation:</strong> Pit planting with 10 kg FYM per
+                            pit + raised beds for drainage.</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-test-tube-line"></i></div>
+                        <h3 class="data-card-title">Fertilization Strategy</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i><strong>NPK:</strong> 80:60:80 kg/ha. High K improves sweetness
+                            and fruit size.</li>
+                        <li><i class="ri-check-line"></i><strong>Calcium Nitrate:</strong> Foliar spray at fruit
+                            development prevents cracking.</li>
+                        <li><i class="ri-check-line"></i><strong>Boron:</strong> 0.2% Borax at flowering prevents poor
+                            fruit set.</li>
+                        <li><i class="ri-check-line"></i><strong>Stop Irrigation:</strong> Controlled water stress at
+                            maturity concentrates sugars.</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-bug-line"></i></div>
+                        <h3 class="data-card-title">Pest & Disease Control</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Fruit Fly:</strong> Use Cue-Lure bait
+                            traps; harvest at right maturity.</li>
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Powdery Mildew:</strong> Spray Wettable
+                            Sulphur 80 WP @ 3 g/L at 10-day intervals.</li>
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Aphids:</strong> Spray Dimethoate 30 EC
+                            @ 1 ml/L; destroy aphid colonies early.</li>
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Fusarium Wilt:</strong> Use resistant
+                            varieties; Trichoderma soil treatment at sowing.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="yield-banner">
+                <span class="yield-number">20 â€“ 35</span>
+                <h2>Tonnes per Hectare</h2>
+                <p style="color:rgba(255,255,255,.85);font-size:1.125rem;">Hybrid muskmelon like Arka Rajhans and Hara
+                    Madhu yield 25â€“35 t/ha with 12â€“14% sugar content in optimal summer conditions.</p>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Shetkari. Empowering Farmers with AI.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
+

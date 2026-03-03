@@ -1,0 +1,84 @@
+# Netlify Configuration for Smart Shetkari
+# =============================================
+[build]
+  publish = "."
+  command = ""
+
+# ---- Security & Performance Headers ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# ---- Custom 404 page ----
+# Netlify automatically uses 404.html when present
+
+# ---- Page redirects (no extension needed) ----
+[[redirects]]
+  from = "/home"
+  to = "/index.html"
+  status = 301
+
+[[redirects]]
+  from = "/ai-advisor"
+  to = "/ai-advisor.html"
+  status = 301
+
+[[redirects]]
+  from = "/crops"
+  to = "/crops.html"
+  status = 301
+
+[[redirects]]
+  from = "/fertilizers"
+  to = "/fertilizers.html"
+  status = 301
+
+[[redirects]]
+  from = "/water"
+  to = "/water-management.html"
+  status = 301
+
+[[redirects]]
+  from = "/water-management"
+  to = "/water-management.html"
+  status = 301
+
+[[redirects]]
+  from = "/crop-vision"
+  to = "/crop-vision.html"
+  status = 301
+
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/locator"
+  to = "/locator.html"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301

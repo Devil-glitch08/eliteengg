@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Smart Shetkari</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .about-hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(rgba(255, 255, 255, .78), rgba(240, 255, 240, .72)), url('assets/farm-hero.png') center/cover no-repeat;
+            text-align: center;
+        }
+
+        .about-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Mission & Vision grid */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .mission-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            border-top: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .mission-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .mission-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .mission-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Stats */
+        .impact-section {
+            background: var(--primary-dark);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .impact-item h2 {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .impact-item p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Team */
+        .team-section {
+            padding: 100px 0;
+            background: var(--bg-light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .team-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e0ebe1, #c8dccb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .team-role {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+
+        .team-social a:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header bg-white" id="header" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-bottom: none;">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"
+                style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <!-- Modern SVG Logo -->
+                <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4CAF50" />
+                            <stop offset="100%" stop-color="#2E7D32" />
+                        </linearGradient>
+                        <linearGradient id="sunGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FF9800" />
+                            <stop offset="100%" stop-color="#FFC107" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="url(#sunGrad)" stroke-width="4"
+                        stroke-dasharray="140 100" stroke-linecap="round" transform="rotate(-45 50 50)" />
+                    <circle cx="80" cy="25" r="5" fill="#FFC107" />
+                    <path d="M 68 37 L 80 25" stroke="#FFC107" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 50 20 C 85 20 85 55 85 55 C 85 55 85 85 50 85 C 15 85 15 50 15 50 C 15 50 15 20 50 20 Z"
+                        fill="url(#leafGrad)" opacity="0.9" />
+                    <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="3"
+                        stroke-linejoin="round" />
+                    <circle cx="65" cy="25" r="3" fill="#FFFFFF" />
+                    <path d="M 50 60 L 35 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="35" cy="45" r="3" fill="#FFFFFF" />
+                </svg>
+                <span
+                    style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #2E7D32, #1B5E20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Smart
+                    Shetkari</span>
+            </a>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html#home" class="nav-link" data-i18n="nav-home">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link active" data-i18n="nav-about">About</a>
+                    </li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-i18n="nav-ai">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit
+                                    Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="calendar.html" class="dropdown-item"><i class="ri-calendar-event-line"></i>
+                                    Smart Crop
+                                    Calendar</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                            <li><a href="diary.html" class="dropdown-item"><i class="ri-book-3-line"></i> Farmer Smart
+                                    Diary</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+
+            <div class="nav-actions">
+                <select id="lang-select" class="lang-select">
+                    <option value="en">EN</option>
+                    <option value="mr">मराठी</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ri-sun-fill"></i>
+                </button>
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <span class="section-subtitle fade-in-up">Our Story</span>
+            <h1 class="about-title fade-in-up delay-1">Putting Technology in the <br> Hands of the Farmer.</h1>
+            <p class="text-muted fade-in-up delay-2" style="max-width: 700px; margin: 0 auto; font-size: 1.1rem;">Smart
+                Shetkari was born out of a simple idea: that every farmer, regardless of their acreage, deserves access
+                to the same data, AI models, and agronomist-level insights as massive corporate farms.</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section container">
+        <div class="mission-grid">
+            <div class="mission-card fade-in-up delay-1">
+                <div class="mission-icon"><i class="ri-rocket-2-fill"></i></div>
+                <h3>Our Mission</h3>
+                <p>To digitize and democratize agricultural knowledge in India. We aim to increase crop yields while
+                    drastically reducing the overuse of water, fertilizers, and chemical pesticides through
+                    hyper-localized AI insights.</p>
+            </div>
+
+            <div class="mission-card fade-in-up delay-2">
+                <div class="mission-icon"><i class="ri-eye-fill"></i></div>
+                <h3>Our Vision</h3>
+                <p>We envision a sustainable future where technology and nature work in perfect harmony. A future where
+                    farming is highly profitable, ecologically balanced, and where the next generation looks at
+                    agriculture as a proudly tech-driven career.</p>
+            </div>
+
+            <div class="mission-card fade-in-up delay-3">
+                <div class="mission-icon"><i class="ri-leaf-fill"></i></div>
+                <h3>Our Values</h3>
+                <p>Farmer First. Deeply Sustainable. Data-Backed. We don't provide opinions; we provide scientific
+                    agronomic data tailored to the specific soil and micro-climate of each user's land plot.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats -->
+    <section class="impact-section">
+        <div class="container">
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <h2>25k+</h2>
+                    <p>Active Farmers</p>
+                </div>
+                <div class="impact-item">
+                    <h2>140+</h2>
+                    <p>Crops Modelled</p>
+                </div>
+                <div class="impact-item">
+                    <h2>30%</h2>
+                    <p>Avg Yield Increase</p>
+                </div>
+                <div class="impact-item">
+                    <h2>2M+</h2>
+                    <p>Liters Water Saved</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <span class="section-subtitle">The Minds Behind</span>
+                <h2 class="section-title">Meet Our Team</h2>
+            </div>
+
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card fade-in-up delay-1">
+                    <div class="team-img-placeholder"><i class="ri-user-smile-line"></i></div>
+                    <div class="team-info">
+                        <h3 class="team-name">Yash Gondkar</h3>
+
+                        <div class="team-social">
+                            <a href="#"><i class="ri-linkedin-box-fill"></i></a>
+                            <a href="#"><i class="ri-twitter-x-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card fade-in-up delay-2">
+                    <div class="team-img-placeholder"><i class="ri-user-star-line"></i></div>
+                    <div class="team-info">
+                        <h3 class="team-name">Mahesh Jadhav</h3>
+
+                        <div class="team-social">
+                            <a href="#"><i class="ri-linkedin-box-fill"></i></a>
+                            <a href="#"><i class="ri-github-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card fade-in-up delay-3">
+                    <div class="team-img-placeholder"><i class="ri-women-line"></i></div>
+                    <div class="team-info">
+                        <h3 class="team-name">Shyam Tupe</h3>
+
+                        <div class="team-social">
+                            <a href="#"><i class="ri-linkedin-box-fill"></i></a>
+                            <a href="#"><i class="ri-mail-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Member 4 -->
+        <div class="team-card fade-in-up delay-3">
+            <div class="team-img-placeholder"><i class="ri-women-line"></i></div>
+            <div class="team-info">
+                <h3 class="team-name">Krushna Ohale</h3>
+
+                <div class="team-social">
+                    <a href="#"><i class="ri-linkedin-box-fill"></i></a>
+                    <a href="#"><i class="ri-mail-fill"></i></a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">
+                        <i class="ri-leaf-fill"></i>
+                        Smart Shetkari
+                    </a>
+                    <p class="footer-desc" data-i18n="footer-desc">Empowering the Indian farming community with
+                        data-driven AI insights, localized weather, and a commitment to sustainable agriculture.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-link"><i class="ri-twitter-x-fill"></i></a>
+                        <a href="#" class="social-link"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-link"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-title" data-i18n="footer-platform">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ai-advisor.html" data-i18n="nav-ai">AI Advisor</a></li>
+                        <li><a href="crops.html" data-i18n="nav-crops">Crop Guide</a></li>
+                        <li><a href="#">Weather Forecast</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-title" data-i18n="footer-support">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Helpline: 1800-123-4567</a></li>
+                        <li><a href="https://www.india.gov.in/topics/agriculture" target="_blank" rel="noopener">Govt
+                                Schemes</a></li>
+                        <li><a href="#">Krishi Vigyan Kendra</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-title" data-i18n="footer-contact">Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="ri-map-pin-line"></i> Pune, Maharashtra</li>
+                        <li><i class="ri-mail-line"></i> support@smartshetkari.com</li>
+                        <li><i class="ri-phone-line"></i> +91 98765 43210</li>
+                        <li><a href="contact.html" style="color: var(--primary-light);"><i
+                                    class="ri-customer-service-2-line"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Shetkari. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

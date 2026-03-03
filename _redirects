@@ -1,0 +1,18 @@
+# Netlify _redirects file for Smart Shetkari
+# This ensures all pages work correctly after deploy
+
+# Direct page aliases (no extension needed)
+/home               /index.html          301
+/ai-advisor         /ai-advisor.html     301
+/crops              /crops.html          301
+/fertilizers        /fertilizers.html    301
+/water              /water-management.html 301
+/water-management   /water-management.html 301
+/crop-vision        /crop-vision.html    301
+
+/contact            /contact.html        301
+/locator            /locator.html        301
+/about              /about.html          301
+
+# Fallback: serve index.html for any unmatched route (prevents 404)
+/*                  /index.html          200

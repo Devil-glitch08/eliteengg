@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chickpea Intelligence - Smart Shetkari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-hero {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 40px;
+            background: linear-gradient(135deg, #4E342E, #A1887F);
+        }
+
+        .detail-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20, 8, 5, 0.88) 0%, rgba(60, 30, 20, 0.35) 100%);
+        }
+
+        .detail-title {
+            color: white;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 10px;
+        }
+
+        .detail-tag {
+            display: inline-block;
+            background: #6D4C41;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 20px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .data-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .data-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .data-icon {
+            width: 48px;
+            height: 48px;
+            background: #EFEBE9;
+            color: #6D4C41;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .data-card-title {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .data-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .data-list li {
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .data-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .data-list i {
+            color: #6D4C41;
+            margin-top: 2px;
+        }
+
+        .yield-banner {
+            background: linear-gradient(135deg, #4E342E, #6D4C41);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .yield-banner h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .yield-number {
+            font-size: 4rem;
+            font-family: var(--font-heading);
+            color: #D7CCC8;
+            line-height: 1;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: #D7CCC8;
+            transform: translateX(-5px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <header class="header bg-white" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"><i class="ri-plant-fill text-primary"></i> Smart Shetkari</a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link active dropdown-toggle">AI Advisor <i
+                                class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item active"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item"><i class="ri-apple-line"></i> Fruit
+                                    Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="index.html#market" class="nav-link">Market</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+    <section class="detail-hero">
+        <div class="detail-overlay"></div>
+        <div class="container hero-content">
+            <a href="crops.html" class="back-link"><i class="ri-arrow-left-line"></i> Back to Directory</a>
+            <div>
+                <span class="detail-tag"> Rabi Crop</span>
+                <h1 class="detail-title"> Chickpea (Gram / Harbhara)</h1>
+                <p style="color:rgba(255,255,255,0.82); max-width:600px; font-size:1.125rem;">India's most important
+                    pulse crop Maharashtra grows both Desi and Kabuli varieties, contributing significantly to protein
+                    food security.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-globe-line"></i></div>
+                        <h3 class="data-card-title">Optimal Environment</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i><strong>Season:</strong> Rabi Sown October-November,
+                            harvested February-March.</li>
+                        <li><i class="ri-check-line"></i><strong>Temperature:</strong> 15Â°C 25Â°C during growth. High
+                            humidity causes disease.</li>
+                        <li><i class="ri-check-line"></i><strong>Rainfall:</strong> 400-600 mm. Mostly a dryland crop;
+                            1-2 irrigations at critical stages.</li>
+                        <li><i class="ri-check-line"></i><strong>Cool and Dry:</strong> Dry weather at pod-fill and
+                            maturation essential for quality seeds.</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-landscape-line"></i></div>
+                        <h3 class="data-card-title">Soil Requirements</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i><strong>Ideal Soil:</strong> Well-drained sandy loam to medium
+                            black soils.</li>
+                        <li><i class="ri-check-line"></i><strong>pH Level:</strong> 6.0 â€“ 7.5. Sensitive to highly
+                            alkaline soils.</li>
+                        <li><i class="ri-check-line"></i><strong>Avoid:</strong> Waterlogged heavy soils â€” root rot
+                            occurs rapidly.</li>
+                        <li><i class="ri-check-line"></i><strong>Preparation:</strong> Fine seedbed + 4 t FYM/ha. Avoid
+                            deep ploughing on shallow soils.</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-test-tube-line"></i></div>
+                        <h3 class="data-card-title">Fertilization Strategy</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-check-line"></i><strong>NPK:</strong> 20:60:20 kg/ha. Rhizobium inoculation
+                            reduces N requirement.</li>
+                        <li><i class="ri-check-line"></i><strong>Biofertilizer:</strong> Seed treatment with Rhizobium +
+                            PSB culture boosts yield 15 20%.</li>
+                        <li><i class="ri-check-line"></i><strong>Sulphur:</strong> 20 kg/ha Sulphur improves protein
+                            content and seed quality.</li>
+                        <li><i class="ri-check-line"></i><strong>Zinc:</strong> 5 kg ZnSO4/ha in zinc-deficient soils
+                            prevents yellowing.</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon"><i class="ri-bug-line"></i></div>
+                        <h3 class="data-card-title">Pest & Disease Control</h3>
+                    </div>
+                    <ul class="data-list">
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Pod Borer (Helicoverpa):</strong> Spray
+                            Indoxacarb 14.5 SC @ 1 ml/L at pod formation.</li>
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Wilt (Fusarium):</strong> Use resistant
+                            varieties (JG-62); seed treat with Trichoderma.</li>
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Blight (Ascochyta):</strong> Spray
+                            Mancozeb 75 WP @ 2.5 g/L at first sign.</li>
+                        <li><i class="ri-close-circle-line text-red"></i><strong>Root Rot:</strong> Avoid excess
+                            moisture; use Captan 75 WP as seed treatment.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="yield-banner">
+                <span class="yield-number">1.2 â€“ 2</span>
+                <h2>Tonnes per Hectare</h2>
+                <p style="color:rgba(255,255,255,0.85); font-size:1.125rem;">Improved varieties like JG-11 and JAKI-9218
+                    yield 1.5 2 t/ha under dryland Rabi conditions in Maharashtra and Madhya Pradesh.</p>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Shetkari. Empowering Farmers with AI.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

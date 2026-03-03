@@ -1,0 +1,14 @@
+{
+  "name": "smart-shetkari",
+  "version": "1.0.0",
+  "description": "Smart Shetkari - AI Agriculture Technology Platform",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

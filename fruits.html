@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Directory - Smart Shetkari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== FRUITS PAGE STYLES ===== */
+        .fruits-hero {
+            background: linear-gradient(rgba(10, 40, 10, .58), rgba(20, 75, 20, .50)), url('assets/farm-hero.png') center/cover no-repeat;
+            padding: 100px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .fruits-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+        }
+
+        .fruits-hero h1 {
+            color: #fff;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin-bottom: 12px;
+            position: relative
+        }
+
+        .fruits-hero p {
+            color: rgba(255, 255, 255, .8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, .15);
+            border: 1px solid rgba(255, 255, 255, .25);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: .875rem;
+            backdrop-filter: blur(10px)
+        }
+
+        /* Search & Filter Bar */
+        .filter-bar {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, .12);
+            padding: 28px 32px;
+            margin: -30px auto 50px;
+            max-width: 900px;
+            position: relative;
+            z-index: 10
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            position: relative
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.2rem
+        }
+
+        .fruit-search {
+            width: 100%;
+            padding: 12px 12px 12px 42px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: .3s;
+            outline: none
+        }
+
+        .fruit-search:focus {
+            border-color: var(--primary)
+        }
+
+        .btn-location {
+            background: linear-gradient(135deg, #1a4a1a, #2d7a2d);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: .9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            white-space: nowrap;
+            transition: .3s
+        }
+
+        .btn-location:hover {
+            opacity: .9;
+            transform: translateY(-1px)
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px
+        }
+
+        .filter-select {
+            padding: 10px 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .9rem;
+            outline: none;
+            cursor: pointer;
+            transition: .3s;
+            background: #fafafa
+        }
+
+        .filter-select:focus {
+            border-color: var(--primary)
+        }
+
+        /* Location Banner */
+        .location-banner {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 1px solid #81c784;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin-bottom: 30px;
+            display: none;
+            align-items: center;
+            gap: 14px
+        }
+
+        .location-banner.show {
+            display: flex
+        }
+
+        .location-banner i {
+            color: #2e7d32;
+            font-size: 1.5rem;
+            flex-shrink: 0
+        }
+
+        .location-banner p {
+            margin: 0;
+            color: #1b5e20;
+            font-size: .95rem
+        }
+
+        .location-banner strong {
+            display: block;
+            font-size: 1rem
+        }
+
+        /* Results counter */
+        .results-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .results-count {
+            font-size: .9rem;
+            color: #666
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 6px
+        }
+
+        .view-btn {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #e8e8e8;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .3s;
+            color: #888
+        }
+
+        .view-btn.active {
+            border-color: var(--primary);
+            color: var(--primary)
+        }
+
+        /* Fruit Grid */
+        .fruit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px
+        }
+
+        .fruit-grid.list-view {
+            grid-template-columns: 1fr
+        }
+
+        .fruit-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .08);
+            border: 1px solid #f0f0f0;
+            transition: .35s cubic-bezier(.4, 0, .2, 1);
+            cursor: pointer;
+            position: relative
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .15)
+        }
+
+        .fruit-card.hidden {
+            display: none !important
+        }
+
+        .fruit-thumb {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden
+        }
+
+        .fruit-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s
+        }
+
+        .fruit-card:hover .fruit-thumb img {
+            transform: scale(1.08)
+        }
+
+        .fruit-season-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, .6);
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            backdrop-filter: blur(8px)
+        }
+
+        .fruit-fav-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, .9);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: .3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15)
+        }
+
+        .fruit-fav-btn:hover {
+            transform: scale(1.15)
+        }
+
+        .fruit-fav-btn.active {
+            color: #e74c3c
+        }
+
+        .fruit-body {
+            padding: 22px
+        }
+
+        .fruit-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block
+        }
+
+        .fruit-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a4a1a;
+            margin-bottom: 4px
+        }
+
+        .fruit-sci {
+            font-size: .8rem;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 14px
+        }
+
+        .fruit-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .82rem;
+            color: #555
+        }
+
+        .stat-item i {
+            color: #2d7a2d;
+            font-size: 1rem;
+            flex-shrink: 0
+        }
+
+        .fruit-price {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .price-label {
+            font-size: .78rem;
+            color: #666
+        }
+
+        .price-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2e7d32
+        }
+
+        .price-trend {
+            font-size: .75rem;
+            color: #4caf50;
+            display: flex;
+            align-items: center;
+            gap: 3px
+        }
+
+        .fruit-actions {
+            display: flex;
+            gap: 10px
+        }
+
+        .btn-detail {
+            flex: 1;
+            background: linear-gradient(135deg, #1a4a1a, #2d7a2d);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .875rem;
+            cursor: pointer;
+            transition: .3s;
+            font-weight: 600
+        }
+
+        .btn-detail:hover {
+            opacity: .9
+        }
+
+        .btn-add {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #2d7a2d;
+            background: transparent;
+            color: #2d7a2d;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: .3s;
+            flex-shrink: 0
+        }
+
+        .btn-add:hover {
+            background: #2d7a2d;
+            color: #fff
+        }
+
+        .btn-add.added {
+            background: #2d7a2d;
+            color: #fff
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px)
+        }
+
+        .modal-overlay.open {
+            display: flex
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            animation: modalIn .3s ease
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.95) translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .modal-header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 20px 28px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1;
+            border-radius: 24px 24px 0 0
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s
+        }
+
+        .modal-close:hover {
+            background: #ffebee;
+            color: #e74c3c
+        }
+
+        .modal-hero {
+            height: 260px;
+            overflow: hidden;
+            position: relative
+        }
+
+        .modal-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .modal-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 24px
+        }
+
+        .modal-hero-title {
+            color: #fff
+        }
+
+        .modal-hero-title h2 {
+            font-size: 1.8rem;
+            margin: 0
+        }
+
+        .modal-hero-title p {
+            margin: 4px 0 0;
+            opacity: .85;
+            font-style: italic
+        }
+
+        .modal-body {
+            padding: 28px
+        }
+
+        .modal-section {
+            margin-bottom: 28px
+        }
+
+        .modal-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a4a1a;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px
+        }
+
+        .info-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #e8e8e8
+        }
+
+        .info-card-label {
+            font-size: .75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .info-card-value {
+            font-size: .95rem;
+            font-weight: 600;
+            color: #222
+        }
+
+        .disease-list {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+        .disease-list li {
+            padding: 12px 16px;
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: .875rem;
+            display: flex;
+            gap: 10px
+        }
+
+        .disease-list li:last-child {
+            margin-bottom: 0
+        }
+
+        .disease-list i {
+            color: #f57c00;
+            flex-shrink: 0;
+            margin-top: 2px
+        }
+
+        .scheme-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px
+        }
+
+        .scheme-list li {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border: 1px solid #a5d6a7;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: .875rem;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .scheme-list i {
+            color: #2e7d32
+        }
+
+        .modal-footer-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px
+        }
+
+        .btn-modal-add {
+            background: linear-gradient(135deg, #1a4a1a, #2d7a2d);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .3s
+        }
+
+        .btn-modal-add:hover {
+            opacity: .9
+        }
+
+        .btn-modal-pdf {
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .3s
+        }
+
+        .btn-modal-pdf:hover {
+            background: #e0e0e0
+        }
+
+        .btn-modal-expert {
+            grid-column: 1/-1;
+            background: linear-gradient(135deg, #1565c0, #1976d2);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .3s
+        }
+
+        .btn-modal-expert:hover {
+            opacity: .9
+        }
+
+        /* Favourites Panel */
+        .fav-panel {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, .1);
+            padding: 28px;
+            margin-bottom: 40px;
+            display: none
+        }
+
+        .fav-panel.show {
+            display: block
+        }
+
+        .fav-panel-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a4a1a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .fav-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .fav-chip {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: .875rem;
+            color: #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .fav-chip:hover {
+            background: #c8e6c9
+        }
+
+        .fav-chip span {
+            font-size: 1rem
+        }
+
+        /* Dashboard CTA */
+        .dashboard-cta {
+            background: linear-gradient(135deg, #1a4a1a 0%, #2d7a2d 60%, #1a5c3a 100%);
+            border-radius: 24px;
+            padding: 50px 40px;
+            text-align: center;
+            color: #fff;
+            margin: 20px 0 60px
+        }
+
+        .dashboard-cta h2 {
+            color: #fff;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 12px
+        }
+
+        .dashboard-cta p {
+            color: rgba(255, 255, 255, .85);
+            margin-bottom: 28px;
+            font-size: 1.05rem
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .btn-cta-white {
+            background: #fff;
+            color: #1a4a1a;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .2)
+        }
+
+        .btn-cta-outline {
+            border: 2px solid rgba(255, 255, 255, .6);
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255, 255, 255, .1)
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1a4a1a;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: .9rem;
+            z-index: 9999;
+            transition: .4s cubic-bezier(.4, 0, .2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .3)
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0)
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            display: none
+        }
+
+        .no-results.show {
+            display: block
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 16px
+        }
+
+        .no-results p {
+            color: #888;
+            font-size: 1.1rem
+        }
+
+        @media(max-width:640px) {
+            .search-row {
+                flex-direction: column
+            }
+
+            .btn-location {
+                justify-content: center
+            }
+
+            .modal-footer-actions {
+                grid-template-columns: 1fr
+            }
+
+            .btn-modal-expert {
+                grid-column: 1
+            }
+
+            .filter-bar {
+                padding: 20px
+            }
+
+            .dashboard-cta {
+                padding: 36px 24px
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Header -->
+    <header class="header bg-white" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav-logo"><i class="ri-plant-fill text-primary"></i> Smart Shetkari</a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item nav-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">AI Advisor <i class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ai-advisor.html" class="dropdown-item"><i class="ri-robot-2-line"></i> Smart AI
+                                    Advisor</a></li>
+                            <li><a href="crops.html" class="dropdown-item"><i class="ri-plant-line"></i> AI Crop
+                                    Directory</a></li>
+                            <li><a href="fruits.html" class="dropdown-item active"><i class="ri-apple-line"></i> Fruit
+                                    Directory</a></li>
+                            <li><a href="fertilizers.html" class="dropdown-item"><i class="ri-test-tube-line"></i> AI
+                                    Fertilizer Plan</a></li>
+                            <li><a href="water-management.html" class="dropdown-item"><i class="ri-drop-line"></i> AI
+                                    Water Schedule</a></li>
+                            <li><a href="crop-vision.html" class="dropdown-item"><i class="ri-camera-lens-line"></i> AI
+                                    Crop Vision</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="fruits-dashboard.html" class="nav-link">Fruit Dashboard</a></li>
+                    <li class="nav-item"><a href="index.html#market" class="nav-link">Market</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-toggle" id="nav-toggle"><i class="ri-menu-3-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="fruits-hero">
+        <div class="container">
+            <h1>🍎 Fruit Intelligence Directory</h1>
+            <p>AI-curated fruit farming data — soil, climate, yield, prices & government schemes for Indian farmers</p>
+            <div class="hero-badges">
+                <span class="hero-badge"><i class="ri-map-pin-line"></i> Location-Smart</span>
+                <span class="hero-badge"><i class="ri-heart-line"></i> Save Favourites</span>
+                <span class="hero-badge"><i class="ri-file-pdf-line"></i> PDF Reports</span>
+                <span class="hero-badge"><i class="ri-bar-chart-line"></i> Profit Calculator</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="search-row">
+                    <div class="search-input-wrap">
+                        <i class="ri-search-line"></i>
+                        <input type="text" class="fruit-search" id="fruitSearch"
+                            placeholder="Search fruits (e.g. Mango, Grape...)">
+                    </div>
+                    <button class="btn-location" id="btnLocation"><i class="ri-map-pin-line"></i> Detect
+                        Location</button>
+                </div>
+                <div class="filter-row">
+                    <select class="filter-select" id="filterSeason">
+                        <option value="">All Seasons</option>
+                        <option value="summer">Summer</option>
+                        <option value="winter">Winter</option>
+                        <option value="rainy">Rainy / Monsoon</option>
+                        <option value="year-round">Year Round</option>
+                    </select>
+                    <select class="filter-select" id="filterWater">
+                        <option value="">All Water Needs</option>
+                        <option value="low">Low</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="high">High</option>
+                    </select>
+                    <select class="filter-select" id="filterState">
+                        <option value="">All States</option>
+                        <option value="maharashtra">Maharashtra</option>
+                        <option value="karnataka">Karnataka</option>
+                        <option value="andhra">Andhra Pradesh</option>
+                        <option value="gujarat">Gujarat</option>
+                        <option value="himachal">Himachal Pradesh</option>
+                    </select>
+                    <button onclick="clearFilters()"
+                        style="padding:10px 14px;background:#f5f5f5;border:2px solid #e8e8e8;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.9rem;transition:.3s"
+                        onmouseover="this.style.background='#e8e8e8'" onmouseout="this.style.background='#f5f5f5'">
+                        <i class="ri-refresh-line"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Location Banner -->
+            <div class="location-banner" id="locationBanner">
+                <i class="ri-map-pin-2-fill"></i>
+                <p><strong id="locationText">Detecting location...</strong><span id="locationSuggest"></span></p>
+            </div>
+
+            <!-- Favourites Panel -->
+            <div class="fav-panel" id="favPanel">
+                <div class="fav-panel-title"><i class="ri-heart-fill" style="color:#e74c3c"></i> My Favourite Fruits
+                </div>
+                <div class="fav-chips" id="favChips"></div>
+            </div>
+
+            <!-- Results -->
+            <div class="results-info">
+                <span class="results-count" id="resultsCount">Showing 9 fruits</span>
+                <div class="view-toggle">
+                    <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid View"><i
+                            class="ri-grid-line"></i></button>
+                    <button class="view-btn" id="listBtn" onclick="setView('list')" title="List View"><i
+                            class="ri-list-check"></i></button>
+                </div>
+            </div>
+
+            <!-- Fruit Grid -->
+            <div class="fruit-grid" id="fruitGrid"></div>
+            <div class="no-results" id="noResults">
+                <i class="ri-search-line"></i>
+                <p>No fruits match your filter. Try a different combination.</p>
+            </div>
+
+            <!-- Dashboard CTA -->
+            <div class="dashboard-cta">
+                <h2>📊 Fruit Profit Calculator & Comparison Tool</h2>
+                <p>Compare up to 3 fruits side-by-side. Calculate expected profit based on your land area and
+                    investment. View yield graphs and market trends.</p>
+                <div class="cta-btns">
+                    <a href="fruits-dashboard.html" class="btn-cta-white"><i class="ri-bar-chart-line"></i> Open
+                        Dashboard</a>
+                    <a href="contact.html" class="btn-cta-outline"><i class="ri-customer-service-2-line"></i> Contact
+                        Expert</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="fruitModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span style="font-weight:700;font-size:1.1rem;color:#1a4a1a" id="modalTitle">Fruit Detail</span>
+                <button class="modal-close" onclick="closeModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-hero">
+                <img id="modalImg" src="" alt="">
+                <div class="modal-hero-overlay">
+                    <div class="modal-hero-title">
+                        <h2 id="modalName"></h2>
+                        <p id="modalSci"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="ri-information-line"></i> Key Information</div>
+                    <div class="info-grid" id="modalInfoGrid"></div>
+                </div>
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="ri-bug-line"></i> Common Diseases & Solutions</div>
+                    <ul class="disease-list" id="modalDiseases"></ul>
+                </div>
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="ri-government-line"></i> Government Schemes</div>
+                    <ul class="scheme-list" id="modalSchemes"></ul>
+                </div>
+                <div class="modal-footer-actions">
+                    <button class="btn-modal-add" id="modalAddBtn" onclick="modalAddCrop()"><i
+                            class="ri-add-circle-line"></i> Add to My Crops</button>
+                    <button class="btn-modal-pdf" onclick="downloadPDF()"><i class="ri-file-pdf-line"></i> Download
+                        PDF</button>
+                    <button class="btn-modal-expert" onclick="window.location='contact.html'"><i
+                            class="ri-customer-service-2-line"></i> Contact Agriculture Expert</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo logo"><i class="ri-leaf-fill"></i> Smart Shetkari</a>
+                    <p class="footer-desc">Empowering the Indian farming community with data-driven AI insights and a
+                        commitment to sustainable agriculture.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-link"><i class="ri-twitter-x-fill"></i></a>
+                        <a href="#" class="social-link"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-link"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-title">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="crops.html">Crop Directory</a></li>
+                        <li><a href="fruits.html">Fruit Directory</a></li>
+                        <li><a href="ai-advisor.html">AI Advisor</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.india.gov.in/topics/agriculture" target="_blank" rel="noopener">Govt
+                                Schemes</a></li>
+                        <li><a href="#">Krishi Vigyan Kendra</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="ri-map-pin-line"></i> Pune, Maharashtra</li>
+                        <li><i class="ri-mail-line"></i> eliteengineers111@gmail.com</li>
+                        <li><a href="contact.html" style="color:var(--primary-light)"><i
+                                    class="ri-customer-service-2-line"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Shetkari. Empowering Farmers with AI.</p>
+                <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== FRUIT DATA =====
+        const FRUITS = [
+            {
+                id: 'mango', name: 'Mango', emoji: '🥭', sci: 'Mangifera indica',
+                season: 'summer', water: 'moderate', states: ['maharashtra', 'karnataka', 'andhra'],
+                seasonLabel: 'Summer', waterLabel: 'Moderate',
+                soil: 'Deep, well-drained loamy or laterite soils', climate: 'Hot & dry with cool winters',
+                temp: '24°C – 27°C', rainfall: '750 – 1250 mm',
+                fertilizer: 'NPK 100:50:100 kg/ha; Boron spray at flowering',
+                yield: '8 – 10 tonnes/acre', price: '₹40 – 80/kg', trend: '+12%',
+                image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80',
+                color: 'linear-gradient(135deg,#f39c12,#e67e22)',
+                diseases: [
+                    { name: 'Powdery Mildew', fix: 'Spray Sulphur 80 WP @ 3g/L at bud-break stage' },
+                    { name: 'Anthracnose', fix: 'Spray Carbendazim 50 WP @ 1g/L at fruit set + harvest' },
+                    { name: 'Mango Hopper', fix: 'Spray Imidacloprid 17.8 SL @ 0.5ml/L at flowering' }
+                ],
+                schemes: ['NHM – National Horticulture Mission subsidy on planting material', 'PMKSY drip irrigation subsidy (55% for small farmers)', 'PM Fasal Bima Yojana for crop insurance']
+            },
+            {
+                id: 'banana', name: 'Banana', emoji: '🍌', sci: 'Musa acuminata',
+                season: 'year-round', water: 'high', states: ['maharashtra', 'karnataka', 'andhra', 'gujarat'],
+                seasonLabel: 'Year Round', waterLabel: 'High',
+                soil: 'Rich, loamy, well-drained soil with high potassium',
+                climate: 'Warm & humid tropical conditions', temp: '26°C – 35°C', rainfall: '1200 – 2500 mm',
+                fertilizer: 'NPK 200:60:300 kg/ha; Mg fertilizer crucial',
+                yield: '25 – 35 tonnes/acre', price: '₹15 – 30/kg', trend: '+8%',
+                image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80',
+                color: 'linear-gradient(135deg,#f1c40f,#f39c12)',
+                diseases: [
+                    { name: 'Panama Wilt (Fusarium)', fix: 'Use resistant varieties (Grand Nain); treat soil with Trichoderma' },
+                    { name: 'Sigatoka Leaf Spot', fix: 'Spray Propiconazole 25 EC @ 1ml/L every 3 weeks' },
+                    { name: 'Banana Weevil', fix: 'Apply Chlorpyrifos @ 20ml in pseudostem at planting' }
+                ],
+                schemes: ['NHM subsidy 50% for banana cultivation', 'Jal Jivan Mission for irrigation', 'APEDA Export promotion for Cavendish banana']
+            },
+            {
+                id: 'pomegranate', name: 'Pomegranate', emoji: '🍎', sci: 'Punica granatum',
+                season: 'summer', water: 'low', states: ['maharashtra', 'karnataka', 'andhra', 'gujarat'],
+                seasonLabel: 'Summer', waterLabel: 'Low',
+                soil: 'Deep, loamy to sandy loam; tolerates alkaline',
+                climate: 'Hot & dry; tolerates drought well', temp: '25°C – 35°C', rainfall: '500 – 800 mm',
+                fertilizer: 'NPK 625:250:250 g/plant/year; Boron + Zinc critical',
+                yield: '8 – 12 tonnes/acre', price: '₹60 – 120/kg', trend: '+18%',
+                image: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=600&q=80',
+                color: 'linear-gradient(135deg,#c0392b,#e74c3c)',
+                diseases: [
+                    { name: 'Bacterial Blight', fix: 'Spray Copper Oxychloride 50 WP @ 3g/L after fruit set' },
+                    { name: 'Fruit Borer', fix: 'Spray Chlorpyrifos 20 EC @ 2ml/L at petal fall' },
+                    { name: 'Leaf Spot (Cercospora)', fix: 'Spray Mancozeb 75 WP @ 2.5g/L fortnightly' }
+                ],
+                schemes: ['NHM Horticulture Mission – 40% subsidy on pomegranate gardens', 'Technology Mission on Horticulture for Dryland', 'NABARD credit linkage for FPOs']
+            },
+            {
+                id: 'grapes', name: 'Grapes', emoji: '🍇', sci: 'Vitis vinifera',
+                season: 'winter', water: 'moderate', states: ['maharashtra', 'karnataka'],
+                seasonLabel: 'Winter', waterLabel: 'Moderate',
+                soil: 'Well-drained sandy loam; deep fertile preferred',
+                climate: 'Mediterranean – hot dry summers, mild winters', temp: '15°C – 30°C', rainfall: '700 – 900 mm',
+                fertilizer: 'NPK 375:125:375 g/vine; Boron + Mg sprays',
+                yield: '10 – 15 tonnes/acre', price: '₹50 – 100/kg', trend: '+15%',
+                image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80',
+                color: 'linear-gradient(135deg,#6c3483,#8e44ad)',
+                diseases: [
+                    { name: 'Downy Mildew', fix: 'Spray Metalaxyl + Mancozeb @ 2.5g/L at 10-day intervals' },
+                    { name: 'Powdery Mildew', fix: 'Spray Wettable Sulphur 80 WP @ 3g/L every 10 days' },
+                    { name: 'Mealybug', fix: 'Spray Profenofos 50 EC @ 2ml/L; wrap sticky bands on trunks' }
+                ],
+                schemes: ['NHM – 40% subsidy on grape cultivation & pandal structures', 'APEDA export support for table grapes', 'PMKSY drip irrigation at 55% subsidy']
+            },
+            {
+                id: 'apple', name: 'Apple', emoji: '🍏', sci: 'Malus domestica',
+                season: 'winter', water: 'moderate', states: ['himachal'],
+                seasonLabel: 'Winter', waterLabel: 'Moderate',
+                soil: 'Well-drained loam to sandy loam, slightly acidic',
+                climate: 'Cool temperate; requires 1000–1500 chilling hours', temp: '10°C – 25°C', rainfall: '1000 – 1250 mm',
+                fertilizer: 'NPK 700:350:700 g/tree/year; Calcium Boron spray',
+                yield: '5 – 8 tonnes/acre', price: '₹50 – 150/kg', trend: '+20%',
+                image: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600&q=80',
+                color: 'linear-gradient(135deg,#27ae60,#2ecc71)',
+                diseases: [
+                    { name: 'Apple Scab', fix: 'Spray Captan 50 WP @ 2.5g/L at green tip and petal fall' },
+                    { name: 'Fire Blight', fix: 'Prune infected branches; spray Streptomycin 1g/L at bloom' },
+                    { name: 'Woolly Apple Aphid', fix: 'Spray Chlorpyrifos 20 EC @ 2ml/L; remove water shoots' }
+                ],
+                schemes: ['MIDH – Mission for Development of Horticulture subsidy', 'HP State Horticulture Produce Marketing Corporation support', 'PM Fasal Bima Yojana for apple orchards']
+            },
+            {
+                id: 'orange', name: 'Orange', emoji: '🍊', sci: 'Citrus sinensis',
+                season: 'winter', water: 'moderate', states: ['maharashtra', 'karnataka', 'andhra'],
+                seasonLabel: 'Winter', waterLabel: 'Moderate',
+                soil: 'Sandy loam, well-drained, slightly acidic',
+                climate: 'Sub-tropical; mild winters boost fruit quality', temp: '13°C – 38°C', rainfall: '750 – 1200 mm',
+                fertilizer: 'NPK 600:300:600 g/tree/year; Zinc + Boron spray',
+                yield: '6 – 10 tonnes/acre', price: '₹30 – 60/kg', trend: '+10%',
+                image: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=600&q=80',
+                color: 'linear-gradient(135deg,#e67e22,#f39c12)',
+                diseases: [
+                    { name: 'Greening (Citrus HLB)', fix: 'Use certified disease-free planting material; control psyllid with Imidacloprid' },
+                    { name: 'Citrus Canker', fix: 'Spray Copper Oxychloride @ 3g/L; remove infected branches' },
+                    { name: 'Leaf Miner', fix: 'Spray Neem oil 3% or Imidacloprid 17.8 SL on new growth' }
+                ],
+                schemes: ['NHM – Mandarin orange development in Vidarbha', 'Technology Mission on Citrus', 'NABARD refinance for citrus orchards']
+            },
+            {
+                id: 'papaya', name: 'Papaya', emoji: '🍈', sci: 'Carica papaya',
+                season: 'year-round', water: 'moderate', states: ['maharashtra', 'karnataka', 'andhra', 'gujarat'],
+                seasonLabel: 'Year Round', waterLabel: 'Moderate',
+                soil: 'Well-drained sandy loam, rich in organic matter',
+                climate: 'Tropical; frost-free throughout the year', temp: '22°C – 32°C', rainfall: '1000 – 1500 mm',
+                fertilizer: 'NPK 200:200:400 g/plant/year; Ca & Mg critical',
+                yield: '30 – 50 tonnes/acre', price: '₹8 – 20/kg', trend: '+5%',
+                image: 'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=600&q=80',
+                color: 'linear-gradient(135deg,#e67e22,#d35400)',
+                diseases: [
+                    { name: 'Papaya Ring Spot Virus', fix: 'Use tolerant varieties (Red Lady); control aphid vectors with Dimethoate' },
+                    { name: 'Anthracnose', fix: 'Spray Carbendazim 50 WP @ 1g/L at fruit development' },
+                    { name: 'Root Rot (Phytophthora)', fix: 'Improve drainage; drench soil with Metalaxyl 1g/L' }
+                ],
+                schemes: ['NHM scheme for papaya cultivation development', 'PMKSY drip system subsidy', 'PM Kisan Samman Nidhi direct benefit']
+            },
+            {
+                id: 'guava', name: 'Guava', emoji: '🍐', sci: 'Psidium guajava',
+                season: 'rainy', water: 'low', states: ['maharashtra', 'karnataka', 'andhra', 'gujarat'],
+                seasonLabel: 'Rainy', waterLabel: 'Low',
+                soil: 'Well-drained sandy loam to loamy; adapts widely',
+                climate: 'Tolerates wide range – tropical to semi-arid', temp: '23°C – 28°C', rainfall: '1000 – 2000 mm',
+                fertilizer: 'NPK 500:250:500 g/tree/year; organic mulch benefits',
+                yield: '8 – 12 tonnes/acre', price: '₹20 – 45/kg', trend: '+7%',
+                image: 'https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?w=600&q=80',
+                color: 'linear-gradient(135deg,#27ae60,#1e8449)',
+                diseases: [
+                    { name: 'Fruit Fly', fix: 'Use Cue-Lure bait traps; harvest at right maturity' },
+                    { name: 'Wilt (Fusarium)', fix: 'Soil drench with Carbendazim 1g/L; use resistant varieties' },
+                    { name: 'Canker (Pestalotiopsis)', fix: 'Spray Copper Oxychloride @ 3g/L after pruning' }
+                ],
+                schemes: ['NHM – guava orchard development subsidy', 'Maharashtra Horticulture Development scheme', 'PM Fasal Bima insurance for orchards']
+            },
+            {
+                id: 'watermelon', name: 'Watermelon', emoji: '🍉', sci: 'Citrullus lanatus',
+                season: 'summer', water: 'high', states: ['maharashtra', 'karnataka', 'andhra', 'gujarat'],
+                seasonLabel: 'Summer', waterLabel: 'High',
+                soil: 'Sandy loam to sandy; excellent drainage essential',
+                climate: 'Hot & dry; intense heat needed for sweetness', temp: '25°C – 38°C', rainfall: '400 – 600 mm',
+                fertilizer: 'NPK 100:60:80 kg/ha; Boron at flower set',
+                yield: '12 – 20 tonnes/acre', price: '₹8 – 18/kg', trend: '+4%',
+                image: 'https://images.unsplash.com/photo-1589984662646-e7b2e4962f18?w=600&q=80',
+                color: 'linear-gradient(135deg,#c0392b,#27ae60)',
+                diseases: [
+                    { name: 'Downy Mildew', fix: 'Spray Metalaxyl + Mancozeb @ 2.5g/L at first appearance' },
+                    { name: 'Fruit Fly', fix: 'Use protein bait traps; harvest at correct maturity (hollow thump test)' },
+                    { name: 'Powdery Mildew', fix: 'Spray Wettable Sulphur 80 WP @ 3g/L every 10 days' }
+                ],
+                schemes: ['NHM – cucurbit crop development support', 'PMKSY drip irrigation subsidy', 'Horticulture sector ATMA training programs']
+            }
+        ];
+
+        // State recommendation map
+        const STATE_FRUITS = {
+            maharashtra: ['mango', 'banana', 'pomegranate', 'grapes', 'orange', 'papaya', 'guava', 'watermelon'],
+            karnataka: ['mango', 'banana', 'pomegranate', 'grapes', 'orange', 'papaya', 'guava', 'watermelon'],
+            andhra: ['mango', 'banana', 'pomegranate', 'orange', 'papaya', 'guava', 'watermelon'],
+            gujarat: ['banana', 'pomegranate', 'papaya', 'guava', 'watermelon'],
+            himachal: ['apple']
+        };
+
+        let currentFruitId = null;
+        let favourites = JSON.parse(localStorage.getItem('fruitFavourites') || '[]');
+        let myCrops = JSON.parse(localStorage.getItem('myCrops') || '[]');
+
+        // ===== RENDER CARDS =====
+        function renderFruits(list) {
+            const grid = document.getElementById('fruitGrid');
+            grid.innerHTML = '';
+            const count = list.length;
+            document.getElementById('resultsCount').textContent = `Showing ${count} fruit${count !== 1 ? 's' : ''}`;
+            document.getElementById('noResults').classList.toggle('show', count === 0);
+
+            list.forEach(f => {
+                const isFav = favourites.includes(f.id);
+                const isAdded = myCrops.includes(f.id);
+                const card = document.createElement('div');
+                card.className = 'fruit-card';
+                card.dataset.id = f.id;
+                card.innerHTML = `
+      <div class="fruit-thumb">
+        <img src="${f.image}" alt="${f.name}" loading="lazy" onerror="this.parentElement.style.background='${f.color}';this.style.display='none'">
+        <span class="fruit-season-tag">${f.seasonLabel}</span>
+        <button class="fruit-fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(event,'${f.id}')" title="Add to Favourites">
+          ${isFav ? '❤️' : '🤍'}
+        </button>
+      </div>
+      <div class="fruit-body">
+        <span class="fruit-emoji">${f.emoji}</span>
+        <div class="fruit-name">${f.name}</div>
+        <div class="fruit-sci">${f.sci}</div>
+        <div class="fruit-stats">
+          <div class="stat-item"><i class="ri-landscape-line"></i>${f.soil.split(',')[0]}</div>
+          <div class="stat-item"><i class="ri-temp-hot-line"></i>${f.temp}</div>
+          <div class="stat-item"><i class="ri-drop-line"></i>${f.waterLabel} Water</div>
+          <div class="stat-item"><i class="ri-seedling-line"></i>${f.yield.split(' ')[0]} t/ac</div>
+        </div>
+        <div class="fruit-price">
+          <div><div class="price-label">Market Price</div><div class="price-value">${f.price}</div></div>
+          <div class="price-trend"><i class="ri-arrow-up-line"></i>${f.trend}</div>
+        </div>
+        <div class="fruit-actions">
+          <button class="btn-detail" onclick="openModal('${f.id}')"><i class="ri-eye-line"></i> View Details</button>
+          <button class="btn-add ${isAdded ? 'added' : ''}" onclick="addCrop(event,'${f.id}')" title="${isAdded ? 'Added!' : 'Add to My Crops'}"><i class="ri-${isAdded ? 'check' : 'add'}-line"></i></button>
+        </div>
+      </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== FILTER =====
+        function applyFilters() {
+            const q = document.getElementById('fruitSearch').value.toLowerCase();
+            const season = document.getElementById('filterSeason').value;
+            const water = document.getElementById('filterWater').value;
+            const state = document.getElementById('filterState').value;
+
+            const result = FRUITS.filter(f => {
+                if (q && !f.name.toLowerCase().includes(q) && !f.sci.toLowerCase().includes(q)) return false;
+                if (season && f.season !== season) return false;
+                if (water && f.water !== water) return false;
+                if (state && !f.states.includes(state)) return false;
+                return true;
+            });
+            renderFruits(result);
+        }
+
+        function clearFilters() {
+            document.getElementById('fruitSearch').value = '';
+            document.getElementById('filterSeason').value = '';
+            document.getElementById('filterWater').value = '';
+            document.getElementById('filterState').value = '';
+            renderFruits(FRUITS);
+        }
+
+        document.getElementById('fruitSearch').addEventListener('input', applyFilters);
+        document.getElementById('filterSeason').addEventListener('change', applyFilters);
+        document.getElementById('filterWater').addEventListener('change', applyFilters);
+        document.getElementById('filterState').addEventListener('change', applyFilters);
+
+        // ===== VIEW TOGGLE =====
+        function setView(v) {
+            document.getElementById('fruitGrid').className = v === 'list' ? 'fruit-grid list-view' : 'fruit-grid';
+            document.getElementById('gridBtn').classList.toggle('active', v === 'grid');
+            document.getElementById('listBtn').classList.toggle('active', v === 'list');
+        }
+
+        // ===== MODAL =====
+        function openModal(id) {
+            const f = FRUITS.find(x => x.id === id);
+            if (!f) return;
+            currentFruitId = id;
+            document.getElementById('modalTitle').textContent = f.name + ' — Full Intelligence';
+            document.getElementById('modalImg').src = f.image;
+            document.getElementById('modalImg').alt = f.name;
+            document.getElementById('modalName').textContent = f.emoji + ' ' + f.name;
+            document.getElementById('modalSci').textContent = f.sci;
+            document.getElementById('modalInfoGrid').innerHTML = [
+                { icon: 'ri-landscape-line', label: 'Soil Type', val: f.soil },
+                { icon: 'ri-cloud-line', label: 'Climate', val: f.climate },
+                { icon: 'ri-temp-hot-line', label: 'Temperature', val: f.temp },
+                { icon: 'ri-drop-line', label: 'Rainfall', val: f.rainfall },
+                { icon: 'ri-calendar-line', label: 'Best Season', val: f.seasonLabel },
+                { icon: 'ri-test-tube-line', label: 'Fertilizer', val: f.fertilizer },
+                { icon: 'ri-stack-line', label: 'Expected Yield', val: f.yield },
+                { icon: 'ri-price-tag-3-line', label: 'Market Price', val: f.price + ' (' + f.trend + ' trend)' }
+            ].map(i => `<div class="info-card"><div class="info-card-label"><i class="${i.icon}"></i>${i.label}</div><div class="info-card-value">${i.val}</div></div>`).join('');
+
+            document.getElementById('modalDiseases').innerHTML = f.diseases.map(d =>
+                `<li><i class="ri-virus-line"></i><div><strong>${d.name}:</strong> ${d.fix}</div></li>`
+            ).join('');
+            document.getElementById('modalSchemes').innerHTML = f.schemes.map(s =>
+                `<li><i class="ri-government-line"></i>${s}</li>`
+            ).join('');
+
+            const added = myCrops.includes(id);
+            document.getElementById('modalAddBtn').innerHTML = added
+                ? '<i class="ri-check-line"></i> Added to My Crops'
+                : '<i class="ri-add-circle-line"></i> Add to My Crops';
+
+            document.getElementById('fruitModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('fruitModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('fruitModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+        // ===== FAVOURITES =====
+        function toggleFav(e, id) {
+            e.stopPropagation();
+            const idx = favourites.indexOf(id);
+            if (idx > -1) favourites.splice(idx, 1); else favourites.push(id);
+            localStorage.setItem('fruitFavourites', JSON.stringify(favourites));
+            applyFilters();
+            updateFavPanel();
+            showToast(idx > -1 ? '💔 Removed from favourites' : '❤️ Added to favourites!');
+        }
+
+        function updateFavPanel() {
+            const panel = document.getElementById('favPanel');
+            const chips = document.getElementById('favChips');
+            if (favourites.length === 0) { panel.classList.remove('show'); return; }
+            panel.classList.add('show');
+            chips.innerHTML = favourites.map(id => {
+                const f = FRUITS.find(x => x.id === id);
+                return f ? `<div class="fav-chip" onclick="openModal('${id}')"><span>${f.emoji}</span>${f.name}</div>` : '';
+            }).join('');
+        }
+
+        // ===== MY CROPS =====
+        function addCrop(e, id) {
+            e.stopPropagation();
+            if (myCrops.includes(id)) return;
+            myCrops.push(id);
+            localStorage.setItem('myCrops', JSON.stringify(myCrops));
+            applyFilters();
+            const f = FRUITS.find(x => x.id === id);
+            showToast('✅ ' + f.name + ' added to My Crops!');
+        }
+
+        function modalAddCrop() {
+            if (!currentFruitId) return;
+            addCrop({ stopPropagation: () => { } }, currentFruitId);
+            document.getElementById('modalAddBtn').innerHTML = '<i class="ri-check-line"></i> Added to My Crops';
+        }
+
+        // ===== PDF DOWNLOAD =====
+        function downloadPDF() {
+            if (!currentFruitId) return;
+            const f = FRUITS.find(x => x.id === currentFruitId);
+            const content = `SMART SHETKARI — FRUIT INTELLIGENCE REPORT\n${'='.repeat(50)}\n\nFruit: ${f.name} (${f.sci})\n\nKEY DETAILS\n-----------\nSoil: ${f.soil}\nClimate: ${f.climate}\nTemperature: ${f.temp}\nRainfall: ${f.rainfall}\nBest Season: ${f.seasonLabel}\nWater Need: ${f.waterLabel}\nFertilizer: ${f.fertilizer}\nExpected Yield: ${f.yield}\nMarket Price: ${f.price} (Trend: ${f.trend})\n\nDISEASES & SOLUTIONS\n--------------------\n${f.diseases.map((d, i) => `${i + 1}. ${d.name}\n   Solution: ${d.fix}`).join('\n\n')}\n\nGOVERNMENT SCHEMES\n------------------\n${f.schemes.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n${'='.repeat(50)}\nGenerated by Smart Shetkari AI | ${new Date().toLocaleDateString('en-IN')}`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${f.name}_SmartShetkari_Report.txt`;
+            a.click();
+            showToast('📄 Report downloaded!');
+        }
+
+        // ===== LOCATION =====
+        document.getElementById('btnLocation').addEventListener('click', () => {
+            const btn = document.getElementById('btnLocation');
+            btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Detecting...';
+            btn.disabled = true;
+            if (!navigator.geolocation) { showToast('❌ Geolocation not supported'); btn.innerHTML = '<i class="ri-map-pin-line"></i> Detect Location'; btn.disabled = false; return; }
+            navigator.geolocation.getCurrentPosition(pos => {
+                fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`)
+                    .then(r => r.json()).then(data => {
+                        const state = (data.address?.state || 'Maharashtra').split(' ')[0];
+                        const banner = document.getElementById('locationBanner');
+                        document.getElementById('locationText').textContent = '📍 Location: ' + (data.address?.city || data.address?.county || state) + ', ' + state;
+                        document.getElementById('locationSuggest').textContent = ' — Showing recommended fruits for your region';
+                        banner.classList.add('show');
+                        // Auto-filter by state if matched
+                        const stateKey = Object.keys(STATE_FRUITS).find(k => state.toLowerCase().includes(k));
+                        if (stateKey) { document.getElementById('filterState').value = stateKey; applyFilters(); }
+                        btn.innerHTML = '<i class="ri-map-pin-2-fill"></i> Location Found';
+                        btn.style.background = 'linear-gradient(135deg,#1b5e20,#388e3c)';
+                    }).catch(() => { btn.innerHTML = '<i class="ri-map-pin-line"></i> Detect Location'; btn.disabled = false; });
+            }, () => { showToast('❌ Location access denied'); btn.innerHTML = '<i class="ri-map-pin-line"></i> Detect Location'; btn.disabled = false; });
+        });
+
+        // ===== TOAST =====
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerHTML = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // ===== INIT =====
+        renderFruits(FRUITS);
+        updateFavPanel();
+    </script>
+</body>
+
+</html>
